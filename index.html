@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Schmetterlingsfutter – die kostenlose App für Paare</title>
-<meta name="description" content="Kostenlose App für Paare: Spiele zu zweit, liebe Botschaften, Jahrestage und Wünsche – damit die Schmetterlinge im Bauch bleiben. Ohne Anmeldung, ohne Abo.">
+<meta name="description" content="Kostenlose App für Paare: Spiele zu zweit, Liebesbotschaften, Jahrestage, Wünsche – damit die Schmetterlinge im Bauch bleiben. Ohne Anmeldung, ohne Abo.">
 <meta name="theme-color" content="#1a0a1e">
 <link rel="canonical" href="https://schmetterlingsfutter.de/">
 <!-- Vorschau beim Teilen (WhatsApp, Facebook, Telegram, X …) -->
@@ -106,7 +106,7 @@ section{width:100%;margin-top:56px}
   display:flex;gap:16px;align-items:flex-start;text-align:left;color:var(--text-soft);
   transition:transform var(--t-s) var(--ease-out),box-shadow var(--t-s) var(--ease-out),border-color var(--t-s) var(--ease-out),background var(--t-s) var(--ease-out)}
 .card.soft{background:var(--glass-2);border-color:var(--line-soft);display:block;text-align:center}
-.card b{color:var(--text);font-weight:700}
+.card .t{color:var(--text);font-weight:700}
 .card .ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:46px;height:46px;border-radius:14px;background:rgba(255,100,150,.12);border:.5px solid var(--line-soft);color:var(--accent-2);transition:transform var(--t-s) var(--ease-spring)}
 .card .ic svg{width:26px;height:26px}
 @media (hover:hover){
@@ -144,9 +144,10 @@ a.card.guide:hover .go{transform:translateX(4px)}
   .heart{width:220px}
 }
 footer{width:100%;border-top:.5px solid var(--line-soft);margin-top:56px;padding-top:18px;font-size:14px;color:var(--text-muted);line-height:1.6}
-footer b{color:var(--text-soft);font-weight:400;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+footer .t{color:var(--text-soft);font-weight:400;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+footer .fuss-nav{margin-top:14px;font-size:16px;line-height:2}footer .fuss-nav a{color:var(--text-soft);font-weight:700;padding:6px 2px}
 footer .sozial-start{margin-top:14px;font-size:17px;color:var(--text)}
-footer .sozial-start b{font-size:13px}
+footer .sozial-start .t{font-size:13px}
 footer .sozial-start a{color:var(--text);font-weight:700;display:inline-block;padding:10px 2px}
 
 /* ---------- Load choreography & reveals ---------- */
@@ -164,7 +165,7 @@ footer .sozial-start a{color:var(--text);font-weight:700;display:inline-block;pa
 
 /* ---------- Install hint ---------- */
 .install{margin-top:14px;font-size:15px;color:var(--text-muted);max-width:26em;line-height:1.5}
-.install b{color:var(--text-soft);font-weight:700}
+.install .t{color:var(--text-soft);font-weight:700}
 .install [data-os]{display:none}
 html:not(.os-ios):not(.os-android) .install [data-os="all"],.os-ios .install [data-os="ios"],.os-android .install [data-os="android"]{display:block}
 
@@ -187,13 +188,13 @@ html:not(.os-ios):not(.os-android) .install [data-os="all"],.os-ios .install [da
     <linearGradient id="mupC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6496"/><stop offset="1" stop-color="#c2185b"/></linearGradient>
     <linearGradient id="mloC" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9b5de5"/><stop offset="1" stop-color="#6a3fb5"/></linearGradient>
   </defs><g class="wings"><path d="M0,-30 C-25,-62 -70,-38 -70,0 C-70,36 -30,58 0,85 C30,58 70,36 70,0 C70,-38 25,-62 0,-30 Z" transform="translate(248,318) rotate(-122) scale(0.86) translate(0,-85)" fill="url(#mloC)" /><path d="M0,-30 C-25,-62 -70,-38 -70,0 C-70,36 -30,58 0,85 C30,58 70,36 70,0 C70,-38 25,-62 0,-30 Z" transform="translate(264,318) rotate(122) scale(0.86) translate(0,-85)" fill="url(#mloC)" /><path d="M0,-30 C-25,-62 -70,-38 -70,0 C-70,36 -30,58 0,85 C30,58 70,36 70,0 C70,-38 25,-62 0,-30 Z" transform="translate(248,296) rotate(-48) scale(1.46) translate(0,-85)" fill="url(#mupC)" /><path d="M0,-30 C-25,-62 -70,-38 -70,0 C-70,36 -30,58 0,85 C30,58 70,36 70,0 C70,-38 25,-62 0,-30 Z" transform="translate(264,296) rotate(48) scale(1.46) translate(0,-85)" fill="url(#mupC)" /><path d="M0,-30 C-25,-62 -70,-38 -70,0 C-70,36 -30,58 0,85 C30,58 70,36 70,0 C70,-38 25,-62 0,-30 Z" transform="translate(248,296) rotate(-48) scale(0.6) translate(-22,-160)" fill="#fff" opacity=".22"/><path d="M0,-30 C-25,-62 -70,-38 -70,0 C-70,36 -30,58 0,85 C30,58 70,36 70,0 C70,-38 25,-62 0,-30 Z" transform="translate(264,296) rotate(48) scale(0.6) translate(22,-160)" fill="#fff" opacity=".22"/></g><path d="M256,196 C246,150 222,128 200,122" fill="none" stroke="#f6dbe6" stroke-width="9" stroke-linecap="round"/><path d="M256,196 C266,150 290,128 312,122" fill="none" stroke="#f6dbe6" stroke-width="9" stroke-linecap="round"/><circle cx="198" cy="121" r="11" fill="#f6dbe6"/><circle cx="314" cy="121" r="11" fill="#f6dbe6"/><rect x="246" y="190" width="20" height="186" rx="10" fill="#f6dbe6"/></svg>
-  <h1><span class="eyebrow" data-load style="--i:1">Die kostenlose App für Paare</span><span class="split brand" data-split>Schmetterlingsfutter</span></h1>
-  <p class="lead" data-load style="--i:2">Die kostenlose App für Paare – Futter für die Schmetterlinge im Bauch. Kleine Ideen für jeden Tag, damit die Beziehung lebendig bleibt.</p>
+  <h1><span class="eyebrow" data-load style="--i:1">Die kostenlose App für Paare</span> <span class="split brand" data-split>Schmetterlingsfutter</span></h1>
+  <p class="lead" data-load style="--i:2">Schmetterlingsfutter ist die kostenlose App für Paare – Futter für die <a class="tl" href="/schmetterlinge-im-bauch/">Schmetterlinge im Bauch</a>. Kleine Ideen für jeden Tag, damit die Beziehung lebendig bleibt.</p>
   <p data-load style="--i:3"><a class="pill-btn" data-magnetic data-leave href="https://app.schmetterlingsfutter.de/">App öffnen <span class="arrow" aria-hidden="true">→</span></a></p>
   <div class="install" data-load style="--i:4">
-    <p data-os="android">📲 Auf den Startbildschirm: App öffnen, dann in Chrome oben rechts <b>⋮</b> → <b>„App installieren“</b>.</p>
-    <p data-os="ios">📲 Auf den Home-Bildschirm: App in Safari öffnen, dann <b>Teilen</b> <span aria-hidden="true">⬆︎</span> → <b>„Zum Home-Bildschirm“</b>.</p>
-    <p data-os="all">📲 Als App aufs Handy: Öffnen, dann <b>Android/Chrome:</b> ⋮ → „App installieren“ · <b>iPhone/Safari:</b> Teilen → „Zum Home-Bildschirm“.</p>
+    <p data-os="android">📲 Auf den Startbildschirm: App öffnen, dann in Chrome oben rechts <span class="t">⋮</span> → <span class="t">„App installieren“</span>.</p>
+    <p data-os="ios">📲 Auf den Home-Bildschirm: App in Safari öffnen, dann <span class="t">Teilen</span> <span aria-hidden="true">⬆︎</span> → <span class="t">„Zum Home-Bildschirm“</span>.</p>
+    <p data-os="all">📲 Als App aufs Handy: Öffnen, dann <span class="t">Android/Chrome:</span> ⋮ → „App installieren“ · <span class="t">iPhone/Safari:</span> Teilen → „Zum Home-Bildschirm“.</p>
   </div>
 
   <!-- Papillons Fund des Tages (Amazon-Engine): Kasten auf der Startseite -->
@@ -204,7 +205,7 @@ html:not(.os-ios):not(.os-android) .install [data-os="all"],.os-ios .install [da
     .fund-title{font-family:var(--serif);font-style:italic;font-weight:400;font-size:24px;line-height:1.25;color:var(--text);margin:12px 0 6px}
     .fund-desc{font-size:16px;margin-bottom:14px}
     .fund-heute{display:block;margin-bottom:14px;font-size:16px}
-    .fund-heute b{color:var(--text)}
+    .fund-heute b,.fund-heute .t{color:var(--text)}
     .fund-btns{display:flex;flex-wrap:wrap;gap:10px}
     .fund-btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 18px;border-radius:24px;font-size:16px;font-weight:700;text-decoration:none;color:#fff;transition:transform var(--t-s) var(--ease-out)}
     .fund-btn-1{background:var(--accent-deep);border:.5px solid var(--accent-2);box-shadow:0 6px 20px var(--glow)}
@@ -233,33 +234,33 @@ p.textContent='';var b=document.createElement('b');b.textContent=f.titel;p.appen
   <section id="funktionen">
     <h2 class="view-title" data-reveal>Was die App kann</h2>
     <p class="view-sub" data-reveal style="--i:1">Für zwei</p>
-    <div class="card games" data-reveal style="--i:0"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wuerfel"/></svg></span><span><b>Spiele zu zweit</b> – aus Handyzeit nebeneinander wird Qualitätszeit miteinander. Gemeinsam an einem Handy oder auf zwei, und wer verliert, schuldet einen kleinen Liebesdienst.</span>
+    <div class="card games" data-reveal style="--i:0"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-wuerfel"/></svg></span><span><span class="t">Spiele zu zweit</span> – aus Handyzeit nebeneinander wird Qualitätszeit miteinander. Gemeinsam an einem Handy oder auf zwei, und wer verliert, schuldet einen kleinen Liebesdienst.</span>
       <ul class="chips" aria-label="Spiele">
         <li>🦋 Schmetterlinge fangen</li><li>🕵️ Zwei Wahrheiten, eine Lüge</li><li>📖 Satz für Satz</li><li>🗺️ Schnitzeljagd</li><li>🐛 Raupe rät</li><li>🌼 Wiese durchsuchen</li><li>🎲 Würfelwiese</li><li>🌸 Blumenbeete</li><li>🦋 Wanderzug</li><li>🕸️ Falterjagd draußen</li>
       </ul></div>
-    <div class="card" data-reveal style="--i:1"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-brief"/></svg></span><span><b>Liebe Worte</b> – Spruch-Generator und kleine Botschaften für zwischendurch.</span></div>
-    <div class="card" data-reveal style="--i:2"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-kalender"/></svg></span><span><b>Anlässe nie vergessen</b> – Jahrestag, Geburtstag, Valentinstag mit Erinnerung im eigenen Kalender.</span></div>
-    <div class="card" data-reveal style="--i:3"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-geschenk"/></svg></span><span><b>Wünsche sammeln</b> – was sich dein Schatz wünscht, festhalten statt vergessen.</span></div>
-    <div class="card" data-reveal style="--i:4"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-ticket"/></svg></span><span><b>Gemeinsame Ideen</b> – Erlebnis-, Ausflugs- und Geschenkideen für zwei.</span></div>
-    <div class="card" data-reveal style="--i:5"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-karte"/></svg></span><span><b>Euch besser kennen</b> – Love-Map-Fragen und Dankbarkeits-Notizen.</span></div>
+    <div class="card" data-reveal style="--i:1"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-brief"/></svg></span><span><span class="t">Liebe Worte</span> – Spruch-Generator und kleine Botschaften für zwischendurch.</span></div>
+    <div class="card" data-reveal style="--i:2"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-kalender"/></svg></span><span><span class="t">Anlässe nie vergessen</span> – Jahrestag, Geburtstag, Valentinstag mit Erinnerung im eigenen Kalender.</span></div>
+    <div class="card" data-reveal style="--i:3"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-geschenk"/></svg></span><span><span class="t">Wünsche sammeln</span> – was sich dein Schatz wünscht, festhalten statt vergessen.</span></div>
+    <div class="card" data-reveal style="--i:4"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-ticket"/></svg></span><span><span class="t">Gemeinsame Ideen</span> – Erlebnis-, Ausflugs- und Geschenkideen für zwei.</span></div>
+    <div class="card" data-reveal style="--i:5"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-karte"/></svg></span><span><span class="t">Euch besser kennen</span> – Love-Map-Fragen und Dankbarkeits-Notizen.</span></div>
   </section>
 
   <section id="ratgeber">
     <h2 class="view-title" data-reveal>Ideen für euch</h2>
     <p class="view-sub" data-reveal style="--i:1">Ratgeber</p>
-    <a class="card guide" data-reveal style="--i:0" href="/geschenkideen-freundin-freund/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-geschenk"/></svg></span><span><b>Geschenkideen für Freundin &amp; Freund</b> – persönlich, nach Budget sortiert.</span><span class="go" aria-hidden="true">→</span></a>
-    <a class="card guide" data-reveal style="--i:1" href="/valentinstag-geschenke/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-herz"/></svg></span><span><b>Valentinstag-Geschenke</b> – für sie, ihn und euch zwei.</span><span class="go" aria-hidden="true">→</span></a>
-    <a class="card guide" data-reveal style="--i:2" href="/fragen-fuer-paare/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-frage"/></svg></span><span><b>Fragen für Paare</b> – 70 Fragen und eine Zufallsfrage für heute Abend.</span><span class="go" aria-hidden="true">→</span></a>
-    <a class="card guide" data-reveal style="--i:3" href="/schmetterlinge-im-bauch/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-puls"/></svg></span><span><b>Schmetterlinge im Bauch</b> – was dahintersteckt und wie das Kribbeln bleibt.</span><span class="go" aria-hidden="true">→</span></a>
-    <a class="card guide" data-reveal style="--i:4" href="/schmetterlingsarten/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-falter"/></svg></span><span><b>Schmetterlingsarten in Deutschland</b> – 8 Falter erkennen, mit Bildern.</span><span class="go" aria-hidden="true">→</span></a>
-    <a class="card guide" data-reveal style="--i:5" href="/wichtelgeschenke/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-stern"/></svg></span><span><b>Lustige Wichtelgeschenke</b> – kuriose Ideen bis 10, 15 und 20 Euro.</span><span class="go" aria-hidden="true">→</span></a>
+    <a class="card guide" data-reveal style="--i:0" href="/geschenkideen-freundin-freund/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-geschenk"/></svg></span><span><span class="t">Geschenkideen für Freundin &amp; Freund</span> – persönlich, nach Budget sortiert.</span><span class="go" aria-hidden="true">→</span></a>
+    <a class="card guide" data-reveal style="--i:1" href="/valentinstag-geschenke/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-herz"/></svg></span><span><span class="t">Valentinstag-Geschenke</span> – für sie, ihn und euch zwei.</span><span class="go" aria-hidden="true">→</span></a>
+    <a class="card guide" data-reveal style="--i:2" href="/fragen-fuer-paare/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-frage"/></svg></span><span><span class="t">Fragen für Paare</span> – 70 Fragen und eine Zufallsfrage für heute Abend.</span><span class="go" aria-hidden="true">→</span></a>
+    <a class="card guide" data-reveal style="--i:3" href="/schmetterlinge-im-bauch/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-puls"/></svg></span><span><span class="t">Schmetterlinge im Bauch</span> – was dahintersteckt und wie das Kribbeln bleibt.</span><span class="go" aria-hidden="true">→</span></a>
+    <a class="card guide" data-reveal style="--i:4" href="/schmetterlingsarten/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-falter"/></svg></span><span><span class="t">Schmetterlingsarten in Deutschland</span> – 8 Falter erkennen, mit Bildern.</span><span class="go" aria-hidden="true">→</span></a>
+    <a class="card guide" data-reveal style="--i:5" href="/wichtelgeschenke/"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#i-stern"/></svg></span><span><span class="t">Lustige Wichtelgeschenke</span> – kuriose Ideen bis 10, 15 und 20 Euro.</span><span class="go" aria-hidden="true">→</span></a>
   </section>
 
 
   <section id="fragen">
     <h2 class="view-title" data-reveal>Häufige Fragen</h2>
     <p class="view-sub" data-reveal style="--i:1">Kurz beantwortet</p>
-    <div class="faq" data-reveal><details><summary>Was ist Schmetterlingsfutter?</summary><p>Eine kostenlose App für Paare. Ihr spielt zu zweit, schickt euch liebe Botschaften, sammelt Wünsche und vergesst keinen Jahrestag mehr. Kleine Ideen für jeden Tag, damit die Beziehung lebendig bleibt.</p></details><details><summary>Kostet die App etwas?</summary><p>Nein. Es gibt kein Abo und keine Anmeldung. Die App finanziert sich über gekennzeichnete Partnerlinks, zum Beispiel zu Geschenkideen. Für euch kostet das nichts extra.</p></details><details><summary>Gibt es Schmetterlingsfutter für iPhone und Android?</summary><p>Ja. Die App läuft im Browser auf jedem Handy. Auf dem iPhone über Safari: Teilen und „Zum Home-Bildschirm“. Auf Android über Chrome: Menü und „App installieren“. Für Android kommt sie zusätzlich in den Google Play Store.</p></details><details><summary>Wo werden unsere Daten gespeichert?</summary><p>Eure Einträge bleiben auf eurem Gerät. Wenn ihr eure Handys koppelt, läuft die Verbindung verschlüsselt. Wir verkaufen keine Daten.</p></details><details><summary>Brauchen wir zwei Handys?</summary><p>Nein. Viele Spiele funktionieren an einem Handy, das ihr hin und her gebt. Mit zwei Handys geht noch mehr, zum Beispiel Botschaften schicken.</p></details></div>
+    <div class="faq" data-reveal><details><summary>Was ist Schmetterlingsfutter?</summary><p>Eine kostenlose App für Paare. Ihr spielt zu zweit, schickt euch liebe Botschaften, sammelt Wünsche und vergesst keinen Jahrestag mehr. Kleine Ideen für jeden Tag, damit die Beziehung lebendig bleibt. Dazu gibt es <a class="tl" href="/fragen-fuer-paare/">Fragen für Paare</a> und <a class="tl" href="/geschenkideen-freundin-freund/">Geschenkideen</a>.</p></details><details><summary>Kostet die App etwas?</summary><p>Nein. Es gibt kein Abo und keine Anmeldung. Die App finanziert sich über gekennzeichnete Partnerlinks, zum Beispiel zu Geschenkideen. Für euch kostet das nichts extra.</p></details><details><summary>Gibt es Schmetterlingsfutter für iPhone und Android?</summary><p>Ja. Die App läuft im Browser auf jedem Handy. Auf dem iPhone über Safari: Teilen und „Zum Home-Bildschirm“. Auf Android über Chrome: Menü und „App installieren“. Für Android kommt sie zusätzlich in den Google Play Store.</p></details><details><summary>Wo werden unsere Daten gespeichert?</summary><p>Eure Einträge bleiben auf eurem Gerät. Wenn ihr eure Handys koppelt, läuft die Verbindung verschlüsselt. Wir verkaufen keine Daten.</p></details><details><summary>Brauchen wir zwei Handys?</summary><p>Nein. Viele Spiele funktionieren an einem Handy, das ihr hin und her gebt. Mit zwei Handys geht noch mehr, zum Beispiel Botschaften schicken.</p></details></div>
   </section>
 
   <section id="warum">
@@ -285,11 +286,13 @@ p.textContent='';var b=document.createElement('b');b.textContent=f.titel;p.appen
   </section>
 
   <footer id="impressum" data-reveal>
-    <b>Impressum</b><br>
+    <span class="t">Impressum</span><br>
     MoJamba – Stefan Wilhelm Münch<br>Pelzstr. 30, 53347 Alfter<br>
     E-Mail: info@mojamba.de · USt-IdNr. DE239987756<br>
     © 2026 Schmetterlingsfutter
-    <p class="sozial-start"><b>Folge Papillon:</b> <a href="https://whatsapp.com/channel/0029Vb9gGpbId7nS5nRT380l" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/papillonsfund" target="_blank" rel="noopener">Telegram</a> · <a href="https://www.tiktok.com/@schmetterlingsfutter" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/profile.php?id=61597109454624" target="_blank" rel="noopener">Facebook</a></p>
+    <nav class="fuss-nav" aria-label="Alle Seiten"><a href="/">Startseite</a> · <a href="/funde/">Alle Funde von Papillon</a> · <a href="/geschenkideen-freundin-freund/">Geschenke für Partner</a> · <a href="/valentinstag-geschenke/">Valentinstag</a> · <a href="/fragen-fuer-paare/">Paarfragen</a> · <a href="/schmetterlinge-im-bauch/">Verliebtsein</a> · <a href="/schmetterlingsarten/">Falter bestimmen</a> · <a href="/wichtelgeschenke/">Wichteln</a> · <a href="/folgen/">Alle Kanäle</a> · <a href="https://app.schmetterlingsfutter.de/privacy.html">Datenschutz</a></nav>
+    <p class="sozial-start"><span class="t">Folge Papillon:</span> <a href="https://whatsapp.com/channel/0029Vb9gGpbId7nS5nRT380l" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/papillonsfund" target="_blank" rel="noopener">Telegram</a> · <a href="https://www.tiktok.com/@schmetterlingsfutter" target="_blank" rel="noopener">TikTok</a> · <a href="https://www.facebook.com/profile.php?id=61597109454624" target="_blank" rel="noopener">Facebook</a></p>
+    <p class="sozial-start"><span class="t">Teilen:</span> <a href="https://wa.me/?text=Schmetterlingsfutter%20%E2%80%93%20die%20kostenlose%20App%20f%C3%BCr%20Paare%3A%20https%3A%2F%2Fschmetterlingsfutter.de%2F" target="_blank" rel="noopener">WhatsApp</a> · <a href="https://t.me/share/url?url=https%3A%2F%2Fschmetterlingsfutter.de%2F&amp;text=Schmetterlingsfutter%20%E2%80%93%20die%20kostenlose%20App%20f%C3%BCr%20Paare" target="_blank" rel="noopener">Telegram</a> · <a href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fschmetterlingsfutter.de%2F" target="_blank" rel="noopener">Facebook</a> · <a href="mailto:?subject=Schmetterlingsfutter%20%E2%80%93%20App%20f%C3%BCr%20Paare&amp;body=https%3A%2F%2Fschmetterlingsfutter.de%2F">E-Mail</a></p>
   </footer>
 </main>
 <script>
