@@ -456,8 +456,35 @@ h.innerHTML='<ul class="ideas"><li class="idea"><h3>'+e(f.text_h)+'</h3><span cl
     ],
   };
 }
+
+// Partner-Empfehlungen (Mo 29.11.2026: „Adcell/Awin-Partner auf der Website einbauen“, Ja 19:05).
+// Nur Partner ohne Altersbeschränkung und ohne Partnersuche (18+ und Partnerbörsen bleiben in der App hinter dem Schalter).
+// Jeder Link: „Anzeige“ direkt davor, rel="sponsored noopener". Kennungen wie in der App (js/empfehlung.js).
+const PARTNER = [
+  { n: 'Jochen Schweizer Arena', t: 'Indoor-Fallschirmspringen, Surfen und Erlebnis-Gutscheine – in Taufkirchen bei München.', u: 'https://t.adcell.com/p/click?promoId=612128&slotId=121138&param0=https%3A%2F%2Fwww.jochen-schweizer-arena.de%2F' },
+  { n: 'Blume Ideal', t: 'Blumensträuße vom Floristen, mit Wunschtermin und 7 Tage Frischegarantie.', u: 'https://t.adcell.com/p/click?promoId=148661&slotId=121138' },
+  { n: 'monDesire', t: 'Persönliche Poster, Acrylglasbilder und Deko mit euren Fotos.', u: 'https://t.adcell.com/p/click?promoId=367504&slotId=121138' },
+  { n: 'MyHappyMoments', t: 'Aus euren Fotos werden KI-Kunstportraits auf Postern, Leinwänden, Tassen und Kissen – gefertigt in Deutschland.', u: 'https://www.awin1.com/cread.php?awinmid=27221&awinaffid=3152437&clickref=sf-web&ued=https%3A%2F%2Fmyhappymoments.de%2F' },
+];
+const partner = {
+  slug: 'empfehlungen', ic: '🎁', crumb: 'Empfehlungen: Partner für Erlebnisse & Geschenke', date: '2026-11-29', month: 'November 2026',
+  title: 'Empfehlungen für Paare: Erlebnisse, Blumen & persönliche Geschenke | Schmetterlingsfutter',
+  desc: 'Ausgesuchte Partner für schöne Momente zu zweit: Erlebnisse, Blumen und persönliche Geschenke. Alle Links sind als Werbung gekennzeichnet.',
+  h1: 'Empfehlungen für schöne Momente zu zweit',
+  lead: 'Hier sammeln wir <b>Partner, die zu Paaren passen</b>: Erlebnisse, Blumen und persönliche Geschenke. Alle Links unten sind <b>Werbung</b>.',
+  sections: [
+    { id: 'partner', ic: '🎁', jump: 'Partner', h: 'Ausgesuchte Partner', html: `<ul class="ideas">${PARTNER.map((x) => `<li class="idea"><h3>${x.n}</h3><p>${x.t}</p><p class="anzeige">Anzeige</p><a class="buy" href="${x.u.replace(/&/g, '&amp;')}" target="_blank" rel="sponsored noopener">Zu ${x.n} *</a></li>`).join('')}</ul>` },
+  ],
+  app: geschenke.app,
+  disclose: '* Werbung / Partnerlink: Kaufst du darüber ein, bekommen wir eine kleine Provision. Am Preis ändert sich für dich nichts. Die Links laufen über die Partnernetzwerke AdCell (firstlead GmbH) und Awin (AWIN AG); dabei setzt das Netzwerk beim Klick ein Cookie, um den Kauf zuzuordnen. Mehr dazu in der Datenschutzerklärung. Die Partner wählen wir selbst aus.',
+  faq: [
+    ['Warum steht überall „Anzeige“?', 'Weil wir an einem Kauf über diese Links eine kleine Provision verdienen. So bleiben Website und App kostenlos.'],
+    ['Zahle ich mehr, wenn ich über die Links kaufe?', 'Nein. Der Preis bleibt gleich.'],
+    ['Wie wählt ihr die Partner aus?', 'Wir nehmen nur Partner, die zu Paaren passen, und prüfen die Angebote vor dem Eintragen.'],
+  ],
+};
 const fundeDaten = fundeDatenLesen();
 const funde = fundeSeite(fundeDaten);
 const wichteln = wichtelSeite(fundeDaten, geprueftDatenLesen());
 
-export const PAGES = [geschenke, valentin, fragen, bauch, arten, wichteln, funde];
+export const PAGES = [geschenke, valentin, fragen, bauch, arten, wichteln, funde, partner];
