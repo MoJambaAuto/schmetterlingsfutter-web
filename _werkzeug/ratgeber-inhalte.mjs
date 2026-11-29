@@ -412,6 +412,7 @@ export const SOZIAL = [
   { name: 'Telegram', url: TELEGRAM },
   { name: 'TikTok', url: 'https://www.tiktok.com/@schmetterlingsfutter' },
   { name: 'Facebook', url: 'https://www.facebook.com/profile.php?id=61597109454624' },
+  { name: 'YouTube', url: 'https://www.youtube.com/@schmetterlingsfutter' },
 ];
 const kanalKnopf = `<p class="kanal"><a class="buy app" href="${KANAL}" target="_blank" rel="noopener">💬 WhatsApp-Kanal →</a> <a class="buy app" href="${TELEGRAM}" target="_blank" rel="noopener">✈️ Telegram-Kanal →</a></p>`;
 const escF = (s) => String(s ?? '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
