@@ -464,6 +464,7 @@ const PARTNER = [
   { n: 'Jochen Schweizer Arena', t: 'Indoor-Fallschirmspringen, Surfen und Erlebnis-Gutscheine – in Taufkirchen bei München.', u: 'https://t.adcell.com/p/click?promoId=612128&slotId=121138&param0=https%3A%2F%2Fwww.jochen-schweizer-arena.de%2F' },
   { n: 'Blume Ideal', t: 'Blumensträuße vom Floristen, mit Wunschtermin und 7 Tage Frischegarantie.', u: 'https://t.adcell.com/p/click?promoId=148661&slotId=121138' },
   { n: 'monDesire', t: 'Persönliche Poster, Acrylglasbilder und Deko mit euren Fotos.', u: 'https://t.adcell.com/p/click?promoId=367504&slotId=121138' },
+  { n: 'Geschenkdiamant', t: 'Ein echter, zertifizierter Diamant mit eurer persönlichen Botschaft – handgefertigt in Pforzheim.', u: 'https://t.adcell.com/p/click?promoId=299432&slotId=121138&param0=https%3A%2F%2Fgeschenkdiamant.de%2F' },
   { n: 'MyHappyMoments', t: 'Aus euren Fotos werden KI-Kunstportraits auf Postern, Leinwänden, Tassen und Kissen – gefertigt in Deutschland.', u: 'https://www.awin1.com/cread.php?awinmid=27221&awinaffid=3152437&clickref=sf-web&ued=https%3A%2F%2Fmyhappymoments.de%2F' },
 ];
 const partner = {
