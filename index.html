@@ -199,6 +199,51 @@ html:not(.os-ios):not(.os-android) .install [data-os="all"],.os-ios .install [da
     <p data-os="all">📲 Als App aufs Handy: Öffnen, dann <span class="t">Android/Chrome:</span> ⋮ → „App installieren“ · <span class="t">iPhone/Safari:</span> Teilen → „Zum Home-Bildschirm“ · Android auch im <a class="tl" href="https://play.google.com/store/apps/details?id=de.mojamba.schmetterlingsfutter" target="_blank" rel="noopener">Google Play Store</a>.</p>
   </div>
 
+  <!-- Love-Cockpit (Mo 01.12.2026): zentraler Amazon-Start wie in der App (js/amazonstart.js), Partnerkennung schmetterlingsfutter-21.
+       Regeln (partnernet.amazon.de/help/operating/agreement + /policies, geprüft 01.12.2026): Pflichtsatz sichtbar,
+       keine Belohnung fürs Kaufen, keine Preise/Produktdaten, rel="sponsored". Datenschutz: privacy.html „Werbelinks“ deckt das ab. -->
+  <style>
+    .lc-box{width:100%;margin-top:32px;padding:22px;text-align:left;border-radius:var(--radius);border:1.5px solid var(--accent);
+      background:linear-gradient(160deg,rgba(255,100,150,.22),rgba(155,93,229,.16));box-shadow:0 10px 40px rgba(255,100,150,.18);color:var(--text)}
+    .lc-top{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+    .lc-badge{display:inline-block;background:var(--accent-deep);color:#fff;font-size:16px;font-weight:700;padding:4px 12px;border-radius:999px}
+    .lc-ad{font-size:16px;font-weight:700;color:var(--text);border:1px solid var(--text-soft);padding:2px 10px;border-radius:999px}
+    .lc-title{font-family:var(--serif);font-style:italic;font-weight:400;font-size:30px;line-height:1.2;margin:14px 0 8px}
+    .lc-desc{font-size:19px;font-weight:400;line-height:1.45;margin-bottom:16px;color:var(--text)}
+    .lc-search{display:flex;gap:8px}
+    .lc-search input{flex:1;min-width:0;min-height:56px;padding:0 18px;border-radius:28px;border:1.5px solid var(--accent-2);background:rgba(0,0,0,.35);color:var(--text);font:inherit;font-size:19px}
+    .lc-search input::placeholder{color:var(--text-muted);opacity:1}
+    .lc-search button{min-height:56px;padding:0 22px;border-radius:28px;border:0;background:var(--accent-deep);color:#fff;font:inherit;font-size:19px;font-weight:700;cursor:pointer;box-shadow:0 6px 20px var(--glow)}
+    .lc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+    .lc-cat{display:flex;align-items:center;gap:8px;min-height:52px;padding:8px 12px;border-radius:16px;border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--text);font-size:17px;font-weight:700;text-decoration:none;transition:transform var(--t-s) var(--ease-out)}
+    .lc-cat:hover{transform:translateY(-1px);border-color:var(--accent-2)}
+    .lc-cat span{font-size:22px}
+    .lc-note{margin-top:14px;font-size:16px;line-height:1.4;color:var(--text-soft)}
+    @media (max-width:640px){.lc-grid{grid-template-columns:1fr 1fr}.lc-title{font-size:26px}}
+    @media (max-width:480px){.lc-search{flex-direction:column}}
+  </style>
+  <aside class="lc-box" id="love-cockpit" data-load style="--i:5" aria-label="Love-Cockpit: bei Amazon einkaufen, Werbung">
+    <div class="lc-top"><span class="lc-badge">🦋 Love-Cockpit</span><span class="lc-ad">Werbung</span></div>
+    <h2 class="lc-title">Du kaufst eh bei Amazon? Dann flieg hier los.</h2>
+    <p class="lc-desc">Gleicher Preis, gleiches Amazon. Nur landet eine kleine Provision bei mir – und Schmetterlingsfutter bleibt kostenlos.</p>
+    <form class="lc-search" role="search" action="https://www.amazon.de/s" method="get" target="_blank" rel="sponsored noopener">
+      <input type="search" name="k" maxlength="80" enterkeyhint="search" placeholder="Was brauchst du?" aria-label="Bei Amazon suchen" required>
+      <input type="hidden" name="tag" value="schmetterlingsfutter-21">
+      <button type="submit">Suchen</button>
+    </form>
+    <div class="lc-grid">
+      <a class="lc-cat" rel="sponsored noopener" target="_blank" href="https://www.amazon.de/s?k=Kleine+Geschenke+f%C3%BCr+Paare&amp;tag=schmetterlingsfutter-21"><span aria-hidden="true">🎁</span>Geschenke</a>
+      <a class="lc-cat" rel="sponsored noopener" target="_blank" href="https://www.amazon.de/s?k=Haushalt&amp;tag=schmetterlingsfutter-21"><span aria-hidden="true">🏠</span>Haushalt</a>
+      <a class="lc-cat" rel="sponsored noopener" target="_blank" href="https://www.amazon.de/s?k=Drogerie&amp;tag=schmetterlingsfutter-21"><span aria-hidden="true">🧴</span>Drogerie</a>
+      <a class="lc-cat" rel="sponsored noopener" target="_blank" href="https://www.amazon.de/s?k=Elektronik&amp;tag=schmetterlingsfutter-21"><span aria-hidden="true">🔌</span>Technik</a>
+      <a class="lc-cat" rel="sponsored noopener" target="_blank" href="https://www.amazon.de/s?k=B%C3%BCcher&amp;tag=schmetterlingsfutter-21"><span aria-hidden="true">📚</span>Bücher</a>
+      <a class="lc-cat" rel="sponsored noopener" target="_blank" href="https://www.amazon.de/s?k=Tierbedarf&amp;tag=schmetterlingsfutter-21"><span aria-hidden="true">🐾</span>Tierbedarf</a>
+      <a class="lc-cat" rel="sponsored noopener" target="_blank" href="https://www.amazon.de/s?k=Spielzeug&amp;tag=schmetterlingsfutter-21"><span aria-hidden="true">🧸</span>Spielzeug</a>
+      <a class="lc-cat" rel="sponsored noopener" target="_blank" href="https://www.amazon.de/s?k=Lebensmittel&amp;tag=schmetterlingsfutter-21"><span aria-hidden="true">🍫</span>Lebensmittel</a>
+    </div>
+    <p class="lc-note">Als Amazon-Partner verdiene ich an qualifizierten Verkäufen.</p>
+  </aside>
+
   <!-- Papillons Fund des Tages (Amazon-Engine): Kasten auf der Startseite -->
   <style>
     .fund-box{width:100%;margin-top:32px;padding:20px 22px;text-align:left;border-radius:var(--radius);border:.5px solid var(--accent-2);
@@ -215,7 +260,7 @@ html:not(.os-ios):not(.os-android) .install [data-os="all"],.os-ios .install [da
     .fund-btn:hover{transform:translateY(-1px)}
     @media (max-width:480px){.fund-btn{width:100%}}
   </style>
-  <aside class="fund-box" data-load style="--i:5" aria-label="Papillons Fund des Tages">
+  <aside class="fund-box" data-load style="--i:6" aria-label="Papillons Fund des Tages">
     <span class="fund-badge">🦋 Neu · jeden Tag</span>
     <h2 class="fund-title">Papillons Fund des Tages</h2>
     <p class="fund-desc">Jeden Tag stöbert Papillon etwas Kurioses auf, das es wirklich gibt – meistens albern, fast immer ein gutes Geschenk.</p>
