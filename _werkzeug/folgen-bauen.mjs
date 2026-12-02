@@ -6,7 +6,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { SITE, PAGES, SOZIAL } from './ratgeber-inhalte.mjs';
+import { SITE, PAGES, SOZIAL, MUSIK } from './ratgeber-inhalte.mjs';
 import { APP, esc, rahmen } from './rahmen.mjs';
 import { ROOT } from './ratgeber-bauen.mjs';
 
@@ -17,7 +17,7 @@ export function folgenSeite() {
   const knoepfe = SOZIAL.map((k) => `<li><a class="folgen-k" href="${esc(k.url)}" target="_blank" rel="noopener"><span class="fi" aria-hidden="true">${ICON[k.name] || '🦋'}</span><span><b>${esc(k.name)}</b><small>${esc(ZEILE[k.name] || '')}</small></span></a></li>`).join('');
   const main = `<h1>Papillon folgen</h1>
 <p class="lead">Jeden Tag ein kurioser Fund, den es wirklich gibt. Kostenlos, jederzeit abbestellbar.</p>
-<ul class="folgen">${knoepfe}</ul>
+<ul class="folgen">${knoepfe}<li><a class="folgen-k" href="${esc(MUSIK.url)}" target="_blank" rel="noopener"><span class="fi" aria-hidden="true">🎧</span><span><b>Spotify: ${esc(MUSIK.name)}</b><small>Musik vom Macher der App</small></span></a></li></ul>
 <ul class="more"><li><a href="/funde/"><span aria-hidden="true">🔍</span>Der Fund von heute →</a></li><li><a href="${APP}"><span aria-hidden="true">🦋</span>Die App für Paare – kostenlos →</a></li></ul>
 <style>.folgen{list-style:none;padding:0;margin:18px 0;display:grid;gap:12px}.folgen-k{display:flex;align-items:center;gap:14px;min-height:72px;padding:14px 18px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--text);text-decoration:none;font-size:20px}.folgen-k:hover{background:rgba(255,100,150,.14)}.folgen-k .fi{font-size:30px}.folgen-k b{display:block}.folgen-k small{display:block;font-size:16px;color:var(--text-soft)}</style>`;
   const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Papillon folgen', url: `${SITE}/folgen/` };
