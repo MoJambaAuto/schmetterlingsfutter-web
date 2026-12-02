@@ -409,6 +409,11 @@ export const KANAL = 'https://whatsapp.com/channel/0029Vb9gGpbId7nS5nRT380l';
 // Mo 28.11.2026: „Alles sollte auf alles querverweisen und überall verlinkt sein.“ Instagram folgt, sobald das Profil steht.
 export const TELEGRAM = 'https://t.me/papillonsfund';
 // Musik vom Macher der App (Mo 02.12.2026: Spotify-Künstlerseite überall im Multiversum verlinken).
+export const APPS = [
+  { name: 'DaloFuerte', url: 'https://dalofuerte.de/' },
+  { name: 'Kassenbuch Kompakt', url: 'https://play.google.com/store/apps/details?id=de.mojamba.kassenbuch' },
+  { name: 'Fahrtenbuch Kompakt', url: 'https://play.google.com/store/apps/details?id=de.mojamba.fahrtenbuch' },
+];
 export const MUSIK = { name: 'Mo The Machine', url: 'https://open.spotify.com/artist/18TROzXEy2jdsyHmMEInzo' };
 export const SOZIAL = [
   { name: 'WhatsApp', url: KANAL },
