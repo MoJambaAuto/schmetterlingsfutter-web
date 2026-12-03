@@ -29,7 +29,7 @@ function art(a) {
   const row = (k, v) => `<div><dt>${k}</dt><dd>${v}</dd></div>`;
   return `<li class="art" id="${a.id}"><figure><img src="${esc(a.img)}" width="${a.w}" height="${a.h}" loading="lazy" decoding="async" alt="${esc(a.name)} (${esc(a.lat)})"></figure>
 <div class="art-body"><h3>${esc(a.name)} <i>${esc(a.lat)}</i></h3><dl class="steck">${row('Erkennen', a.erk)}${row('Fliegt', a.flug)}${row('Raupe frisst', a.futter)}</dl><p>${a.fakt}</p>
-<small class="credit">Foto: ${esc(a.by)}, <a href="${LIC[a.lic]}" target="_blank" rel="noopener license">${esc(a.lic)}</a>, <a href="https://commons.wikimedia.org/wiki/File:${esc(a.file)}" target="_blank" rel="noopener">Wikimedia Commons</a></small></div></li>`;
+<small class="credit">Foto: ${esc(a.by)}, <a href="${LIC[a.lic]}" target="_blank" rel="noopener license">${esc(a.lic)}</a>, <a href="https://commons.wikimedia.org/wiki/File:${esc(a.file)}" target="_blank" rel="noopener">Wikimedia Commons</a></small>${a.extra || ''}</div></li>`;
 }
 function section(s) {
   let body = '';

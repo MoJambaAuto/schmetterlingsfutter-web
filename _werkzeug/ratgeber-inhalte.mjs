@@ -235,7 +235,8 @@ const ARTEN = [
     fakt: 'Einer der größten Tagfalter Deutschlands und besonders geschützt. Bei Gefahr streckt die Raupe eine orange, streng riechende „Nackengabel“ aus.' },
   { id: 'distelfalter', name: 'Distelfalter', lat: 'Vanessa cardui', img: '/img/arten/distelfalter.webp', w: 800, h: 535, by: 'Johannes Robalotoff', lic: 'CC BY-SA 3.0 de', file: 'Distelfalter-JR-A40-613-2009-05-24.jpg',
     erk: 'Orange-braun mit schwarzen Flecken; Vorderflügelspitzen schwarz mit weißen Punkten.', flug: 'Je nach Jahr ab Mai – in manchen Jahren in riesigen Mengen.', futter: 'Disteln, auch Brennnessel und Malven.',
-    fakt: 'Wandert jedes Jahr aus Nordafrika bis weit in den Norden Europas und zurück – rund 12.000 Kilometer, verteilt auf mehrere Generationen.' },
+    fakt: 'Wandert jedes Jahr aus Nordafrika bis weit in den Norden Europas und zurück – rund 12.000 Kilometer, verteilt auf mehrere Generationen.',
+    extra: '<p class="note">Auf Fuerteventura entdeckt → <a href="/flugbuch/fuerteventura/">Papillons Flugbuch</a></p>' },
 ];
 
 const arten = {
