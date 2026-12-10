@@ -47,7 +47,7 @@ const geschenke = {
       { t: 'Ausflug nach euren Interessen', p: 'In der App findet ihr Erlebnis- und Ausflugsideen, die zu dem passen, was ihr beide mögt.', app: 'Ideen in der App' },
     ] },
     { id: 'kleines-budget', ic: '🪙', jump: 'Kleines Budget', h: 'Kleines Budget, große Wirkung', fact: "Schmetterlinge schmecken mit den Füßen. Landet ein Falter auf einer Blüte, weiß er sofort, ob sich das Naschen lohnt.", ideas: [
-      { t: 'Fragekarten für Paare', price: U25, p: 'Für Abende ohne Handy – und für Antworten, mit denen ihr beide nicht gerechnet habt.', q: 'Fragekarten für Paare', also: { href: '/fragen-fuer-paare/', label: '70 Fragen gratis' } },
+      { t: 'Fragekarten für Paare', price: U25, p: 'Für Abende ohne Handy – und für Antworten, mit denen ihr beide nicht gerechnet habt.', q: 'Fragekarten für Paare', also: { href: '/fragen-fuer-paare/', label: '80 Fragen gratis' } },
       { t: 'Pärchen-Tassen', price: U25, p: 'Zwei Tassen, die nur zusammen ein Bild ergeben. Der Kaffee am Morgen wird zum kleinen Ritual.', q: 'Pärchen Tassen Set' },
       { t: 'Collage-Bilderrahmen', price: U25, p: 'Druck eure zehn schönsten Handyfotos aus und gib ihnen endlich einen Platz an der Wand.', q: 'Bilderrahmen Collage mehrere Bilder' },
       { t: 'Kiste mit Kindheits-Süßigkeiten', price: U25, p: 'Die Naschereien, die er oder sie als Kind geliebt hat. Garantiert ein Lächeln.', q: 'Süßigkeiten Retro Box' },
@@ -169,19 +169,27 @@ const QS = {
     'Wer von uns würde eher ein Haustier mitbringen, ohne zu fragen?', 'Wer von uns würde eher als Erstes einschlafen?', 'Wer von uns würde eher eine Quizshow gewinnen?',
     'Wer von uns würde eher einen Jahrestag vergessen?',
   ],
+  // 10.12.2026: eigener Abschnitt für die Suche „Fragen an den Partner“ (Auftrag Mo, S-SF-SEO-KEYWORDS-20261210)
+  partner: [
+    'Was wolltest du mich schon immer mal fragen?', 'Wofür sollte ich mich öfter bei dir bedanken?', 'Was an mir hat dich am Anfang überrascht?',
+    'In welchem Moment hast du gemerkt, dass du mich magst?', 'Was kann ich tun, damit du dich nach einem langen Tag wohlfühlst?', 'Worüber streiten wir, obwohl es uns eigentlich gar nicht wichtig ist?',
+    'Welche Erinnerung an uns würdest du nie hergeben?', 'Was soll ich über deine Familie wissen, das du selten erzählst?', 'Was wünschst du dir für unser nächstes Jahr?',
+    'Was liebst du an uns, das andere vielleicht gar nicht sehen?',
+  ],
 };
 const ALLQ = Object.values(QS).flat();
 
 const fragen = {
-  slug: 'fragen-fuer-paare', ic: '💬', crumb: 'Fragen für Paare', date: '2026-11-13', month: 'November 2026',
-  title: 'Fragen für Paare: ' + ALLQ.length + ' Fragen zum Kennenlernen, Lachen und Näherkommen | Schmetterlingsfutter',
-  desc: ALLQ.length + ' Fragen für Paare: zum Kennenlernen, tiefgründig, lustig, über die Zukunft und „Wer würde eher“. Mit Zufallsfrage – ideal für Date-Abend, Autofahrt oder Abende ohne Handy.',
+  slug: 'fragen-fuer-paare', ic: '💬', crumb: 'Fragen für Paare', date: '2026-12-10', month: 'Dezember 2026',
+  title: 'Fragen für Paare: ' + ALLQ.length + ' Fragen an den Partner – tiefgründig und lustig | Schmetterlingsfutter',
+  desc: ALLQ.length + ' Fragen für Paare und Fragen an den Partner: zum Kennenlernen, tiefgründig, lustig, über die Zukunft und „Wer würde eher“. Mit Zufallsfrage für heute Abend.',
   h1: 'Fragen für Paare',
   ogTitle: ALLQ.length + ' Fragen für Paare – und eine Zufallsfrage für heute Abend',
   lead: 'Ob frisch verliebt oder seit Jahren zusammen: Gute Fragen bringen euch ins Gespräch – und oft zu Antworten, mit denen keiner gerechnet hat.',
   top: `<div class="zufall" aria-live="polite"><p class="frage" id="frage">${ALLQ[0]}</p><div class="row"><button class="pill" id="next" type="button">Nächste Frage 🎲</button><a class="pill ghost" id="wa" href="https://wa.me/?text=" target="_blank" rel="noopener">Per WhatsApp fragen</a></div></div>`,
   sections: [
     { id: 'kennenlernen', ic: '🌱', jump: 'Kennenlernen', h: 'Fragen zum Kennenlernen', fact: "In Deutschland leben rund 3.700 Schmetterlingsarten – davon sind nur etwa 190 Tagfalter. Die meisten Falter fliegen nachts, und kaum jemand kennt sie. Bei Menschen lohnt sich das genaue Hinsehen auch.", intro: 'Leicht und neugierig – ideal für die ersten Dates.', qs: QS.kennenlernen },
+    { id: 'an-den-partner', ic: '💌', jump: 'An den Partner', h: 'Fragen an den Partner', intro: 'Fragen, die du deinem Partner oder deiner Partnerin direkt stellen kannst – auch wenn ihr euch schon lange kennt.', qs: QS.partner },
     { id: 'tiefgruendig', ic: '🌙', jump: 'Tiefgründig', h: 'Tiefgründige Fragen', intro: 'Für ruhige Abende. Nehmt euch Zeit, und überspringen ist immer erlaubt.', qs: QS.tief },
     { id: 'lustig', ic: '😄', jump: 'Lustig', h: 'Lustige Fragen', qs: QS.lustig },
     { id: 'lange-zusammen', ic: '🗺️', jump: 'Lange zusammen', h: 'Für Paare, die schon lange zusammen sind', fact: "Manche Falter kehren über Generationen an dieselben Orte zurück. Der Admiral etwa zieht im Herbst nach Süden, seine Nachkommen kommen im Frühling wieder.", intro: 'Auch nach Jahren gibt es Neues zu entdecken.', qs: QS.lange },
@@ -199,6 +207,7 @@ const fragen = {
   ],
   app: { h: 'Wie gut kennst du deinen Schatz?', p: 'In <b>Schmetterlingsfutter</b> spielt ihr zu zweit, stellt euch Fragen und schickt euch kleine Botschaften. Wer verliert, schuldet einen kleinen Liebesdienst. Kostenlos.', btn: 'App kostenlos öffnen' },
   faq: [
+    ['Welche Fragen kann ich meinem Partner stellen?', 'Am besten offene Fragen, auf die man nicht nur mit Ja oder Nein antworten kann: über Erinnerungen, Wünsche und kleine Dinge im Alltag. Oben findest du zehn Fragen an den Partner und viele mehr nach Themen sortiert.'],
     ['Welche Fragen eignen sich für das erste Date?', 'Leichte, offene Fragen: Hobbys, Lieblingsorte, Kindheitserinnerungen. Tiefe Fragen lieber erst, wenn ihr euch wohlfühlt.'],
     ['Was sind die 36 Fragen zum Verlieben?', 'Ein Fragenkatalog aus einer Studie des Psychologen Arthur Aron von 1997: Zwei Menschen stellen sich abwechselnd immer persönlichere Fragen und fühlen sich danach deutlich verbundener. Unsere Listen funktionieren nach demselben Prinzip – von leicht zu tief.'],
     ['Wie oft sollten Paare solche Gespräche führen?', 'Es gibt kein Muss. Manche Paare machen einen festen Abend pro Woche oder Monat daraus – schon eine Frage beim Abendessen wirkt.'],
@@ -208,6 +217,59 @@ const fragen = {
 function set(k){f.textContent=Q[k];w.href='https://wa.me/?text='+encodeURIComponent(Q[k]+' 🦋 Mehr Fragen: https://schmetterlingsfutter.de/fragen-fuer-paare/');}
 function next(){var k;do{k=Math.floor(Math.random()*Q.length)}while(k===last&&Q.length>1);last=k;set(k);}
 b.addEventListener('click',next);next();})();`,
+};
+
+// 10.12.2026: neue Seite für die Suche „Spiele für Paare“ (rund 2.900 Suchen/Monat laut OpenRush, Auftrag Mo, S-SF-SEO-KEYWORDS-20261210)
+const spiele = {
+  slug: 'spiele-fuer-paare', ic: '🎲', crumb: 'Spiele für Paare', date: '2026-12-10', month: 'Dezember 2026',
+  title: 'Spiele für Paare: ohne Material, für zu Hause und aufs Handy | Schmetterlingsfutter',
+  desc: 'Spiele für Paare: sofort spielbar ohne Material, mit Stift und Zettel, als kostenlose App fürs Handy und für Abende zu Hause. Auch für Fernbeziehungen.',
+  h1: 'Spiele für Paare',
+  ogTitle: 'Spiele für Paare – von „sofort, ohne alles“ bis Spieleabend',
+  lead: 'Ein Spiel zu zweit macht aus einem normalen Abend etwas Besonderes. Hier findet ihr <b>Spiele für Paare</b>, die sofort gehen, ein paar mit Stift und Zettel, Spiele fürs Handy und Ideen für den nächsten Spieleabend.',
+  sections: [
+    { id: 'ohne-material', ic: '🙌', jump: 'Ohne Material', h: 'Spiele für Paare ohne Material', intro: 'Geht überall: auf dem Sofa, im Auto, beim Warten im Restaurant.', ideas: [
+      { t: 'Wer von uns würde eher …', p: 'Einer liest eine Frage vor, beide zeigen gleichzeitig auf sich oder den anderen. Die Diskussion danach ist der eigentliche Spaß.', href: '/fragen-fuer-paare/#wer-wuerde-eher', label: 'Fragen dazu' },
+      { t: 'Zwei Wahrheiten, eine Lüge', p: 'Erzählt abwechselnd drei Dinge über euch – eins davon ist erfunden. Wer die Lüge findet, bekommt einen Punkt.' },
+      { t: 'Wie gut kennst du mich?', p: 'Abwechselnd Fragen über sich selbst stellen: Lieblingsessen, erstes Konzert, größte Angst. Für jede richtige Antwort gibt es einen Punkt.', href: '/fragen-fuer-paare/', label: 'Fragen für Paare' },
+      { t: 'Satz für Satz', p: 'Ihr erzählt gemeinsam eine Geschichte, jeder sagt abwechselnd nur einen Satz. Meist endet sie ganz anders als gedacht.' },
+      { t: 'Ich packe meinen Koffer – für unsere Traumreise', p: 'Das bekannte Merkspiel, aber jeder packt etwas ein, das ihr auf eurer Traumreise braucht. Nebenbei plant ihr den nächsten Urlaub.' },
+      { t: 'Ja-Nein-Verbot', p: 'Einer stellt Fragen, der andere darf nicht mit Ja oder Nein antworten. Wer es doch sagt, ist dran.' },
+    ] },
+    { id: 'stift-und-zettel', ic: '✏️', jump: 'Stift und Zettel', h: 'Mit Stift und Zettel', ideas: [
+      { t: 'Wer bin ich?', p: 'Jeder schreibt eine berühmte Person auf einen Zettel und klebt ihn dem anderen an die Stirn. Mit Ja-Nein-Fragen wird geraten.' },
+      { t: 'Stadt, Land, Fluss für Paare', p: 'Statt Stadt und Fluss nehmt ihr eigene Spalten: Date-Idee, Kosename, Reiseziel, Lied für uns.' },
+      { t: 'Malen und Raten', p: 'Einer zeichnet einen gemeinsamen Moment, der andere muss erraten, welcher es ist.' },
+      { t: 'Wunschzettel tauschen', p: 'Jeder schreibt drei kleine Wünsche für die nächste Woche auf. Dann zieht ihr gegenseitig einen und erfüllt ihn.' },
+    ] },
+    { id: 'handy', ic: '📱', jump: 'Fürs Handy', h: 'Spiele für Paare auf dem Handy', intro: 'In <b>Schmetterlingsfutter</b>, der kostenlosen App für Paare, spielt ihr an einem Handy oder auf zwei gekoppelten Handys. Ohne Abo und ohne Anmeldung. Wer verliert, schuldet einen kleinen Liebesdienst.', ideas: [
+      { t: 'Zwei Wahrheiten, eine Lüge', p: 'Das Spiel von oben, mit Punkten und Revanche.', app: 'Jetzt spielen' },
+      { t: 'Satz für Satz', p: 'Gemeinsam eine Geschichte schreiben, an einem Handy oder auf zwei.', app: 'Jetzt spielen' },
+      { t: 'Würfelwiese, Wanderzug und Königsflug', p: 'Würfeln, Brettspiel-Duell und das älteste Brettspiel der Welt – im Schmetterlings-Kleid.', app: 'Jetzt spielen' },
+      { t: 'Gleichklang', p: 'Ihr tippt getrennt an, worauf ihr Lust habt. Angezeigt wird nur, was ihr beide wollt.', app: 'Jetzt spielen' },
+      { t: 'Schnitzeljagd', p: 'Einer versteckt eine Überraschung, der andere folgt den Hinweisen, die sich nach und nach öffnen.', app: 'Jetzt spielen' },
+    ] },
+    { id: 'zuhause', ic: '🏠', jump: 'Spieleabend', h: 'Für den Spieleabend zu Hause', ideas: [
+      { t: 'Brettspiel für zwei', price: M, p: 'Viele Brettspiele sind eigens für zwei Personen gemacht und dauern nur eine halbe Stunde.', q: 'Brettspiel für 2 Personen' },
+      { t: 'Kartenspiel für Paare', price: U25, p: 'Mit Aufgaben und Fragen, die nur zu zweit Sinn ergeben.', q: 'Kartenspiel für Paare' },
+      { t: 'Escape-Spiel für zu Hause', price: U25, p: 'Rätseln unter Zeitdruck zeigt, wie gut ihr als Team seid – ganz ohne Anfahrt.', q: 'Escape Room Spiel für zwei' },
+      { t: 'Koop-Spiele für die Konsole', price: M, p: 'Spiele, die man nur gemeinsam schafft. Für Paare, die lieber im Team als gegeneinander spielen.', q: 'Koop Spiele 2 Spieler' },
+      { t: 'Fragekarten für den Tisch', price: U25, p: 'Für Abende, an denen das Handy ganz wegbleiben soll.', q: 'Fragekarten für Paare' },
+    ] },
+    { id: 'fernbeziehung', ic: '🌍', jump: 'Fernbeziehung', h: 'Spiele für Paare in der Fernbeziehung', steps: [
+      '<b>Zwei gekoppelte Handys.</b> In der App spielt ihr gegeneinander, auch wenn ihr in verschiedenen Städten seid.',
+      '<b>Frage des Tages.</b> Jeden Abend eine Frage per Nachricht – aus unseren <a href="/fragen-fuer-paare/">Fragen für Paare</a>.',
+      '<b>Gleichzeitig denselben Film schauen</b> und danach drei Fragen dazu stellen. Wer besser aufgepasst hat, gewinnt.',
+      '<b>Satz für Satz per Nachricht.</b> Eine Geschichte, die über Tage wächst.',
+    ], fact: 'Der Distelfalter fliegt jedes Jahr aus Afrika bis nach Europa und zurück – rund 12.000 Kilometer, verteilt auf mehrere Generationen. Kein Falter schafft die Strecke allein, nur gemeinsam.' },
+  ],
+  app: { h: 'Spiele zu zweit – kostenlos', p: 'In <b>Schmetterlingsfutter</b> spielt ihr an einem Handy oder auf zwei, schickt euch kleine Botschaften und vergesst keinen Jahrestag mehr. Ohne Abo, ohne Anmeldung.', btn: 'App kostenlos öffnen' },
+  faq: [
+    ['Welche Spiele kann man als Paar ohne Material spielen?', '„Wer von uns würde eher“, „Zwei Wahrheiten, eine Lüge“, „Wie gut kennst du mich?“ und „Satz für Satz“. Ihr braucht nichts außer euch beiden.'],
+    ['Gibt es eine kostenlose App mit Spielen für Paare?', 'Ja, zum Beispiel <a href="/">Schmetterlingsfutter</a>. Die App läuft im Browser auf Android und iPhone und ist für Android auch im Google Play Store. Ohne Abo und ohne Anmeldung.'],
+    ['Welche Spiele eignen sich für eine Fernbeziehung?', 'Spiele über zwei gekoppelte Handys, eine Frage des Tages per Nachricht oder eine Geschichte, die ihr Satz für Satz gemeinsam schreibt.'],
+    ['Wie funktionieren die Links mit Sternchen?', 'Das sind Partnerlinks zu Amazon. Kaufst du darüber ein, bekommen wir eine kleine Provision. Für dich ändert sich nichts.'],
+  ],
 };
 
 const C = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/';
@@ -292,7 +354,7 @@ const bauch = {
       '<b>Gemeinsam Neues erleben.</b> Paare, die zusammen etwas Neues und Aufregendes machen, erleben ihre Beziehung danach besser – im Versuch reichten schon sieben Minuten (<a href="https://pubmed.ncbi.nlm.nih.gov/10707334/" target="_blank" rel="noopener">Aron und Kollegen, 2000</a>). Ein neues Restaurant, ein Ausflug, ein Kurs.',
       '<b>Kleine Überraschungen.</b> Ein Zettel in der Jackentasche, eine Nachricht mitten am Tag.',
       '<b>Bei guten Nachrichten mitfreuen.</b> Erzählt euer Schatz etwas Schönes, fragt nach und freut euch sichtbar mit. Solche begeisterten Reaktionen gehen mit mehr Nähe und Zufriedenheit in der Beziehung einher (<a href="https://pubmed.ncbi.nlm.nih.gov/15301629/" target="_blank" rel="noopener">Gable und Kollegen, 2004</a>).',
-      '<b>Fragen stellen.</b> Auch nach Jahren gibt es Neues zu entdecken – unsere <a href="/fragen-fuer-paare/">70 Fragen für Paare</a> helfen dabei.',
+      '<b>Fragen stellen.</b> Auch nach Jahren gibt es Neues zu entdecken – unsere <a href="/fragen-fuer-paare/">80 Fragen für Paare</a> helfen dabei.',
       '<b>Berührung.</b> Umarmungen, Hand halten, Massage – das setzt Oxytocin frei.',
       '<b>Danke sagen.</b> Wer sich gesehen fühlt, verliebt sich immer wieder ein bisschen neu.',
       '<b>Zeit ohne Handy.</b> Eine Stunde am Abend nur für euch.',
@@ -498,4 +560,4 @@ const fundeDaten = fundeDatenLesen();
 const funde = fundeSeite(fundeDaten);
 const wichteln = wichtelSeite(fundeDaten, geprueftDatenLesen());
 
-export const PAGES = [geschenke, valentin, fragen, bauch, arten, wichteln, funde, partner];
+export const PAGES = [geschenke, valentin, fragen, spiele, bauch, arten, wichteln, funde, partner];
