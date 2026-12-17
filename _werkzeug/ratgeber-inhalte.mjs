@@ -496,8 +496,9 @@ export function fundeDatenLesen() {
   try { const d = JSON.parse(readFileSync(pfad, 'utf8')); return Array.isArray(d) ? d : []; } catch { return []; }
 }
 // daten: geprüfte Feed-Einträge, neueste zuerst
-export function fundeSeite(daten) {
-  const liste = daten.slice(0, 60);
+export function fundeSeite(daten, heute = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(new Date())) {
+  /* Zweitprüfung 17.12.2026: wie die ChatGPT-App höchstens den Fund von heute zeigen – vorgeplante Funde erst an ihrem Tag */
+  const liste = daten.filter((f) => f.datum <= heute).slice(0, 60);
   const neu = liste[0];
   return {
     slug: 'funde', ic: '🔍', crumb: 'Papillons Fund des Tages', date: neu ? neu.datum : '2026-11-25', month: 'November 2026',
@@ -515,7 +516,7 @@ function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'
 var R=${PRODUKT_LINK};
 function D(d){return d.slice(8,10)+'.'+d.slice(5,7)+'.'+d.slice(0,4)}
 fetch(F,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(l){
-l=(l||[]).slice().sort(function(x,y){return x.datum<y.datum?1:-1});var f=l[0];if(!f||!(f.datum>d0))return;
+var td=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());l=(l||[]).filter(function(x){return x&&x.datum<=td}).sort(function(x,y){return x.datum<y.datum?1:-1});var f=l[0];if(!f||!(f.datum>d0))return;
 h.innerHTML='<ul class="ideas"><li class="idea"><h3>'+e(f.text_h)+'</h3><span class="datum">'+D(f.datum)+'</span><p>'+e(f.text_p)+'</p>'+(f.link&&R.test(f.link)?'<p class="anzeige">Anzeige</p><a class="buy" href="'+e(f.link)+'" target="_blank" rel="sponsored noopener">Bei Amazon ansehen *</a>':'<p class="neu-pruefen">Diesen Fund prüfen wir gerade neu.</p>')+'</li></ul>';
 }).catch(function(){})})();`,
     app: geschenke.app,
