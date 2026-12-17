@@ -62,7 +62,7 @@
 </div>
 <script>(function(){var F='https://mojambaauto.github.io/amazon-engine/feed/funde.json';var h=document.getElementById('fdt-heute');if(!h)return;var d0=h.getAttribute('data-datum')||'';
 function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var R=/^https://www.amazon.de/dp/[A-Z0-9]{10}/ref=nosim?tag=schmetterlingsfutter-21$/;
+var R=/^https:\/\/www\.amazon\.de\/dp\/[A-Z0-9]{10}\/ref=nosim\?tag=schmetterlingsfutter-21$/;
 function D(d){return d.slice(8,10)+'.'+d.slice(5,7)+'.'+d.slice(0,4)}
 fetch(F,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(l){
 l=(l||[]).slice().sort(function(x,y){return x.datum<y.datum?1:-1});var f=l[0];if(!f||!(f.datum>d0))return;
