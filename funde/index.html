@@ -65,7 +65,7 @@ function e(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'
 var R=/^https:\/\/www\.amazon\.de\/dp\/[A-Z0-9]{10}\/ref=nosim\?tag=schmetterlingsfutter-21$/;
 function D(d){return d.slice(8,10)+'.'+d.slice(5,7)+'.'+d.slice(0,4)}
 fetch(F,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(l){
-l=(l||[]).slice().sort(function(x,y){return x.datum<y.datum?1:-1});var f=l[0];if(!f||!(f.datum>d0))return;
+var td=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Berlin',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());l=(l||[]).filter(function(x){return x&&x.datum<=td}).sort(function(x,y){return x.datum<y.datum?1:-1});var f=l[0];if(!f||!(f.datum>d0))return;
 h.innerHTML='<ul class="ideas"><li class="idea"><h3>'+e(f.text_h)+'</h3><span class="datum">'+D(f.datum)+'</span><p>'+e(f.text_p)+'</p>'+(f.link&&R.test(f.link)?'<p class="anzeige">Anzeige</p><a class="buy" href="'+e(f.link)+'" target="_blank" rel="sponsored noopener">Bei Amazon ansehen *</a>':'<p class="neu-pruefen">Diesen Fund prüfen wir gerade neu.</p>')+'</li></ul>';
 }).catch(function(){})})();</script>
 <script>addEventListener('load',function(){var s=document.createElement('script');s.src='/js/falter.js';document.body.appendChild(s)})</script>
