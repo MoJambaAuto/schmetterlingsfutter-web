@@ -25,7 +25,7 @@ export function nutzungSeite() {
 <h2>5. Werbelinks</h2>
 <p>Manche Links sind Werbung: Sie führen, etwa beim „Fund des Tages“, als Partnerlinks zu Händlern (zum Beispiel Amazon). Kaufst du darüber etwas, erhalten wir eine Provision; für dich ändert sich der Preis nicht. Der Kauf kommt nur zwischen dir und dem Händler zustande.</p>
 <h2>6. Schmetterlingsfutter in ChatGPT und Claude</h2>
-<p>In ChatGPT und in Claude liefert Schmetterlingsfutter die Paarfrage des Tages, eine Spielidee für zwei und den Fund des Tages. Es liest nur öffentliche Inhalte, sendet keine Nachrichten und kauft nichts. Zusätzlich gelten für ChatGPT die Bedingungen von OpenAI und für Claude die Bedingungen von Anthropic. Die Antworten formuliert der jeweilige KI-Assistent; für deren Wortlaut sind wir nicht verantwortlich.</p>
+<p>In ChatGPT und in Claude liefert Schmetterlingsfutter die Paarfrage des Tages, eine Spielidee für zwei und den Fund des Tages. Es liest nur öffentliche Inhalte, sendet keine Nachrichten, ändert nichts und kauft nichts. Zusätzlich gelten für ChatGPT die Bedingungen von OpenAI und für Claude die Bedingungen von Anthropic. Die Antworten formuliert der jeweilige KI-Assistent selbst; wir liefern nur die Inhalte und haben auf seine Formulierung keinen Einfluss. Für unsere Inhalte haften wir nach Nr. 7.</p>
 <h2>7. Haftung</h2>
 <p>Wir haften unbeschränkt bei Vorsatz und grober Fahrlässigkeit sowie bei Verletzung von Leben, Körper oder Gesundheit. Bei leicht fahrlässiger Verletzung einer wesentlichen Pflicht, auf deren Erfüllung du vertrauen darfst, haften wir nur für den vorhersehbaren, typischen Schaden. Im Übrigen ist die Haftung bei leichter Fahrlässigkeit ausgeschlossen. Die Haftung nach dem Produkthaftungsgesetz bleibt unberührt.</p>
 <h2>8. Datenschutz</h2>
@@ -52,15 +52,15 @@ ${video}
 
 export function claudeSeite() {
   const main = `<h1>Schmetterlingsfutter in Claude</h1>
-<p class="lead">Die Paarfrage des Tages, eine Spielidee für zwei und Papillons Fund des Tages – direkt in Claude. Nur lesen, ohne Anmeldung.</p>
+<p class="lead">Die Paarfrage des Tages, eine Spielidee für zwei und Papillons Fund des Tages – direkt in Claude. Nur lesen, ohne Schmetterlingsfutter-Konto.</p>
 <section>
 <h2>So fügst du es hinzu</h2>
 <ol class="steps">
-<li><span>Öffne in Claude <b>Customize › Connectors</b>.</span></li>
-<li><span>Suche „Schmetterlingsfutter“ im Verzeichnis und verbinde es. Steht es dort noch nicht: Wähle <b>Add custom connector</b>, trag diese Adresse ein und wähle bei der Anmeldung <b>No sign-in</b>:<br><code style="word-break:break-all">${MCP_CLAUDE}</code></span></li>
+<li><span>Öffne in Claude <b>Customize › Connectors</b> und wähle <b>Add custom connector</b>.</span></li>
+<li><span>Trag diese Adresse ein:<br><code style="word-break:break-all">${MCP_CLAUDE}</code><br>Fragt Claude nach der Anmeldung, wähle <b>No sign-in</b>. Die OAuth-Felder bleiben leer. Dann klick auf <b>Add</b>.</span></li>
 <li><span>Frag Claude, zum Beispiel: „Was ist heute die Paarfrage von Schmetterlingsfutter?“</span></li>
 </ol>
-<p class="note" style="margin-top:12px">Eigene Konnektoren gehen in allen Claude-Tarifen, im kostenlosen Tarif einer. Im Chat schaltest du Konnektoren über <b>+ › Connectors</b> ein und aus.</p>
+<p class="note" style="margin-top:12px">Im kostenlosen Tarif kannst du einen eigenen Konnektor hinzufügen. In Team- und Enterprise-Tarifen fügt ihn ein Owner unter <b>Organization settings › Connectors</b> hinzu (<b>Add › Custom</b>, Typ <b>Web</b>); danach verbindet sich jede Person unter <b>Customize › Connectors</b> selbst. Im Chat schaltest du Konnektoren über <b>+ › Connectors</b> ein und aus.</p>
 </section>
 <section>
 <h2>Was es kann</h2>
@@ -69,20 +69,20 @@ export function claudeSeite() {
 <li class="idea"><h3>Spielidee für zwei</h3><p>Ein Spiel aus der App, an einem Handy oder mit zwei gekoppelten Handys. Auf Wunsch ein zufälliges.</p></li>
 <li class="idea"><h3>Papillons Fund des Tages</h3><p>Ein kurioses Geschenk mit kurzer Beschreibung und Link zur Fund-Seite. Dort steht ein Amazon-Partnerlink, also Werbung: Kaufst du darüber, erhalten wir eine Provision; der Preis ändert sich für dich nicht.</p></li>
 </ul>
-<p>Alle drei lesen nur öffentliche Inhalte. Sie senden keine Nachrichten, speichern nichts über dich und kaufen nichts. Die Inhalte sind auf Deutsch.</p>
+<p>Alle drei lesen nur öffentliche Inhalte. Sie senden keine Nachrichten, ändern nichts und kaufen nichts. Die Inhalte sind auf Deutsch.</p>
 </section>
 <section>
 <h2>Datenschutz und Hilfe</h2>
-<p>Keine Anmeldung, keine Chat-Inhalte, keine Daten aus deiner App. Die Einzelheiten stehen in der <a href="${APP}privacy.html#claude">Datenschutzerklärung</a>; es gelten die <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a>.</p>
+<p>Du brauchst kein Schmetterlingsfutter-Konto. Die Werkzeuge bekommen die gewünschte Funktion und bei der Spielidee auf Wunsch die Angabe „zufällig“; deinen Chat und Daten aus deiner App fragen sie nicht ab. Technische Abrufdaten wie die IP-Adresse des abrufenden Rechners protokolliert Cloudflare für höchstens 7 Tage. Die Einzelheiten stehen in der <a href="${APP}privacy.html#claude">Datenschutzerklärung</a>; es gelten die <a href="/nutzungsbedingungen/">Nutzungsbedingungen</a>.</p>
 <p>Klappt etwas nicht? Schreib an <a href="mailto:info@mojamba.de">info@mojamba.de</a>. Meldet Claude „Inhalt gerade nicht abrufbar“, versuch es etwas später noch einmal.</p>
 </section>
 <section lang="en">
 <h2>In English</h2>
 <p>The Schmetterlingsfutter connector gives Claude three read-only tools from the German couples app Schmetterlingsfutter: the couple question of the day (<code>paarfrage_heute</code>), a game idea for two (<code>spielidee</code>, optional <code>zufall: true</code> for a random game) and Papillon’s find of the day (<code>fund_des_tages</code>, a quirky gift idea linking to our find page, where an Amazon affiliate link is labelled as advertising). Content is in German.</p>
-<p>To connect, open <b>Customize › Connectors</b> in Claude, choose <b>Add custom connector</b>, enter the URL above and select <b>No sign-in</b>. No account or credentials are needed. The connector does not collect personal data or chat content; see the <a href="${APP}privacy.html#claude">privacy policy</a> (section „Schmetterlingsfutter in Claude“). Support: <a href="mailto:info@mojamba.de">info@mojamba.de</a>.</p>
+<p>To connect, open <b>Customize › Connectors</b> in Claude, choose <b>Add custom connector</b>, enter the URL above and click <b>Add</b>; if you are asked about authentication, select <b>No sign-in</b>. On Team and Enterprise plans, an Owner adds it under <b>Organization settings › Connectors</b> (<b>Add › Custom</b>, type <b>Web</b>). No Schmetterlingsfutter account is required. The tools use the requested function and an optional random-game setting. They do not request chat history or access private app data. Technical request data is processed as described in our <a href="${APP}privacy.html#claude">privacy policy</a> (section „Schmetterlingsfutter in Claude“). Support: <a href="mailto:info@mojamba.de">info@mojamba.de</a>.</p>
 </section>`;
   const ld = { '@context': 'https://schema.org', '@type': 'WebPage', name: 'Schmetterlingsfutter in Claude', url: `${SITE}/claude/` };
-  return rahmen({ title: 'Schmetterlingsfutter in Claude | Paarfrage, Spielidee, Fund des Tages', desc: 'So nutzt du Schmetterlingsfutter in Claude: Paarfrage des Tages, Spielidee für zwei und Papillons Fund des Tages. Nur lesen, ohne Anmeldung.',
+  return rahmen({ title: 'Schmetterlingsfutter in Claude | Paarfrage, Spielidee, Fund des Tages', desc: 'So nutzt du Schmetterlingsfutter in Claude: Paarfrage des Tages, Spielidee für zwei und Papillons Fund des Tages. Nur lesen, ohne Schmetterlingsfutter-Konto.',
     url: `${SITE}/claude/`, ogTitle: 'Schmetterlingsfutter in Claude', ld, main, pages: PAGES, robots: 'index,follow' });
 }
 
