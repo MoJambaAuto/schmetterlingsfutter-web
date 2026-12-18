@@ -8,7 +8,7 @@ import { SITE, PAGES } from './ratgeber-inhalte.mjs';
 import { APP, rahmen } from './rahmen.mjs';
 import { ROOT } from './ratgeber-bauen.mjs';
 
-const STAND = '18. Dezember 2026';
+const STAND = '19. Dezember 2026';
 const MCP_CLAUDE = 'https://schmetterlingsfutter-relay.mojamba-automation.workers.dev/mcp?quelle=claude';
 
 export function nutzungSeite() {
