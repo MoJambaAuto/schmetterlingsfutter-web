@@ -37,7 +37,7 @@ const geschenke = {
     ] },
     { id: 'fuer-ihn', ic: '🧭', jump: 'Für ihn', h: 'Ideen, die bei ihm oft gut ankommen', fact: "Die großen „Augen“ auf den Flügeln des Tagpfauenauges sind ein Bluff: Klappt der Falter sie plötzlich auf, erschrecken Vögel und lassen ihn in Ruhe.", ideas: [
       { t: 'Portemonnaie mit Gravur', price: M, p: 'Gutes Leder und eine kurze Gravur innen – das trägt er jeden Tag bei sich.', q: 'Geldbörse Herren Leder Gravur', produkt: dp('B0DTYWD3B7') },
-      { t: 'Tasting-Set zum Teilen', price: M, p: 'Gin, Whisky oder Kaffee zum Probieren. Plant einen gemeinsamen Abend daraus, dann ist es doppelt geschenkt.', q: 'Tasting Set Geschenk Männer' },
+      { t: 'Cocktail-Smoker-Set', price: M, p: 'Räucheraufsatz und Holzchips für Whisky und Cocktails. Plant einen gemeinsamen Abend daraus, dann ist es doppelt geschenkt.', q: 'Whiskey Smoker Set', produkt: dp('B0BJV68C17') },
       { t: 'Grillbesteck im Koffer', price: M, p: 'Für alle, die am Grill gern das Kommando übernehmen. Solides Edelstahl hält viele Sommer.', q: 'Grillbesteck Set Edelstahl Koffer' },
       { t: 'Holzuhr mit Gravur', price: O60, p: 'Leicht, natürlich und mit einer Botschaft auf der Rückseite, die nur er kennt.', q: 'Holzuhr Herren Gravur' },
       { t: 'Bartpflege-Set', price: U25, p: 'Öl, Balsam und Kamm in einer schönen Box – praktisch und trotzdem ein kleiner Luxus.', q: 'Bartpflege Set Geschenk', produkt: dp('B08GYDSD72') },
@@ -55,7 +55,7 @@ const geschenke = {
       { t: 'Fragekarten für Paare', price: U25, p: 'Für Abende ohne Handy – und für Antworten, mit denen ihr beide nicht gerechnet habt.', q: 'Fragekarten für Paare', produkt: dp('B0CYTH3Y2S'), also: { href: '/fragen-fuer-paare/', label: '80 Fragen gratis' } },
       { t: 'Pärchen-Tassen', price: U25, p: 'Zwei Tassen, die nur zusammen ein Bild ergeben. Der Kaffee am Morgen wird zum kleinen Ritual.', q: 'Pärchen Tassen Set', produkt: dp('B072MHM7JK') },
       { t: 'Collage-Bilderrahmen', price: U25, p: 'Druck eure zehn schönsten Handyfotos aus und gib ihnen endlich einen Platz an der Wand.', q: 'Bilderrahmen Collage mehrere Bilder', produkt: dp('B07BY4L1WG') },
-      { t: 'Kiste mit Kindheits-Süßigkeiten', price: U25, p: 'Die Naschereien, die er oder sie als Kind geliebt hat. Garantiert ein Lächeln.', q: 'Süßigkeiten Retro Box' },
+      { t: 'LED-Kerzen mit Timer', price: U25, p: 'Flackern wie echte Kerzen, gehen abends von selbst an und sind nie vergessen ausgepustet.', q: 'LED Kerzen Timer', produkt: dp('B01J5EEEQW') },
       { t: 'Kopfkrauler', price: U25, p: 'Ein Holzgriff mit Drahtfingern, der sanft über den Kopf gleitet. Gänsehaut garantiert – und du darfst kraulen.', produkt: dp('B0BSTDDPGJ') },
       { t: 'Hoodie-Decke', price: U25, p: 'Pulli und Decke in einem. Für Sofaabende, an denen keiner mehr aufstehen will.', produkt: dp('B093PHTM2N') },
       { t: 'Gutscheine für Liebesdienste', p: 'Massage, Frühstück ans Bett, einmal Abwasch: Gutscheine gestaltest du in der App und schickst sie direkt aufs Handy deines Schatzes. Kostenlos.', app: 'In der App gestalten' },
@@ -96,15 +96,15 @@ const valentin = {
     { id: 'fuer-sie', ic: '🌹', jump: 'Für sie', h: 'Für sie', fact: "Schmetterlingsflügel sind mit winzigen Schuppen bedeckt, angeordnet wie Dachziegel. Daher kommt der Puder an den Fingern, wenn man einen Falter berührt – bitte nicht anfassen.", ideas: [
       { t: 'Rose, die monatelang hält', price: M, p: 'Der Klassiker zum Valentinstag – nur dass er nicht nach drei Tagen welkt.', q: 'Infinity Rose Valentinstag', produkt: dp('B0D129W8B5') },
       { t: 'Kette mit euren Initialen', price: M, p: 'Klein, schlicht und jeden Tag zu tragen. Am schönsten mit beiden Anfangsbuchstaben.', q: 'Kette Initialen Gravur', produkt: dp('B0FFGVKSDT') },
-      { t: 'Richtig gute Pralinen', price: U25, p: 'Klassisch? Ja. Aber dann bitte die besonderen, nicht die von der Tankstelle.', q: 'Pralinen Valentinstag Geschenk' },
+      { t: 'Badebomben im Geschenkset', price: U25, p: 'Bunte Badekugeln mit Duft. Wanne voll, Licht aus – und das Handy bleibt draußen.', q: 'Badebomben Geschenkset', produkt: dp('B09TRKPCT1') },
       { t: 'Parfum zum Entdecken', price: M, p: 'Statt einen Duft zu raten: ein Set mit Proben, aus dem sie ihren Liebling findet.', q: 'Parfum Probenset Damen', produkt: dp('B09232XNTX') },
       { t: 'Briefpapier mit Siegel', price: U25, p: 'Und dann einen echten Liebesbrief schreiben. Der wird aufgehoben.', q: 'Briefpapier Set Siegelwachs', produkt: dp('B0GZP6YHQH') },
     ] },
     { id: 'fuer-ihn', ic: '💙', jump: 'Für ihn', h: 'Für ihn', fact: "Die Männchen des Kleinen Nachtpfauenauges können den Duft eines Weibchens noch aus mehreren Kilometern Entfernung wahrnehmen. Romantik auf Distanz.", ideas: [
       { t: 'Schlüsselanhänger mit Gravur', price: U25, p: 'Ein Datum oder ein Insider – er hat ihn jeden Tag in der Hand.', q: 'Schlüsselanhänger Gravur Mann', produkt: dp('B0DHPJS4W9') },
       { t: 'Lederarmband mit Botschaft', price: M, p: 'Unauffällig von außen, innen eine Gravur nur für ihn.', q: 'Lederarmband Herren Gravur', produkt: dp('B0FGPVGDL7') },
-      { t: 'Kaffee-Entdeckerset', price: U25, p: 'Sorten aus aller Welt – für gemeinsame Sonntagmorgen.', q: 'Kaffee Probierset Geschenk' },
-      { t: 'Grillgewürze im Set', price: U25, p: 'Damit der erste Grillabend im Frühling schon feststeht.', q: 'Grillgewürze Geschenkset' },
+      { t: 'Massagepistole', price: M, p: 'Löst verspannte Schultern nach Sport oder Schreibtischtag. Und du darfst sie auch mal benutzen.', q: 'Massagepistole', produkt: dp('B0B9N2NY9M') },
+      { t: 'Cocktail-Smoker-Set', price: M, p: 'Rauchiger Whisky oder Cocktail wie in der Bar – an eurem eigenen Küchentisch.', q: 'Whiskey Smoker Set', produkt: dp('B0BJV68C17') },
       { t: 'Socken mit eurem Foto', price: U25, p: 'Albern? Genau deshalb wird er lachen.', q: 'Socken mit Foto bedrucken', produkt: dp('B0HJRZV62H') },
     ] },
     { id: 'zu-zweit', ic: '💞', jump: 'Für euch zwei', h: 'Für euch zwei', fact: "Schon im Februar kann an sonnigen Tagen ein Zitronenfalter fliegen: Er überwintert als fertiger Falter im Freien und übersteht dabei starken Frost.", ideas: [
