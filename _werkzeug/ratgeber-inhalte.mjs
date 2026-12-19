@@ -6,6 +6,8 @@ import { readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 export const SITE = 'https://schmetterlingsfutter.de';
+// Direktlink zur Produktseite (Keepa-Prüfung 19.12.2026, lieferbar); q bleibt als Rückfall
+const dp = (asin) => 'https://www.amazon.de/dp/' + asin + '/ref=nosim?tag=schmetterlingsfutter-21';
 const U25 = 'kleines Budget', M = 'mittleres Budget', O60 = 'größeres Budget';
 
 const geschenke = {
@@ -16,41 +18,46 @@ const geschenke = {
   lead: 'Das beste Geschenk sagt: <b>Ich höre dir zu.</b> Hier sind Ideen, die persönlich wirken – für sie, für ihn und für euch beide, nach Budget sortiert.',
   sections: [
     { id: 'persoenlich', ic: '💞', jump: 'Persönlich', h: 'Persönlich und mit Erinnerung', fact: "Der Zitronenfalter wird rund ein Jahr alt – so alt wie kaum ein anderer Schmetterling bei uns. Die meisten Falter leben nur wenige Wochen.", ideas: [
-      { t: 'Sternenkarte von eurem Tag', price: M, p: 'Der Himmel genau so, wie er am Abend eures Kennenlernens oder eurer Hochzeit aussah – mit Datum und Ort.', q: 'Sternenkarte personalisiert' },
-      { t: 'Schmuck mit Koordinaten', price: M, p: 'Kette oder Armband mit den Koordinaten eures ersten Treffens. Ein Geheimnis, das nur ihr zwei lesen könnt.', q: 'Armband Gravur Koordinaten' },
-      { t: 'Fotoalbum eurer Geschichte', price: M, p: 'Vom ersten Date bis heute, mit kleinen Notizen zu jedem Bild. Wirkt am stärksten, wenn ihr schon länger zusammen seid.', q: 'Fotoalbum zum Selbstgestalten Paar' },
+      { t: 'Sternenkarte von eurem Tag', price: M, p: 'Der Himmel genau so, wie er am Abend eures Kennenlernens oder eurer Hochzeit aussah – mit Datum und Ort.', q: 'Sternenkarte personalisiert', produkt: dp('B0DT9LBG5M') },
+      { t: 'Schmuck mit Koordinaten', price: M, p: 'Kette oder Armband mit den Koordinaten eures ersten Treffens. Ein Geheimnis, das nur ihr zwei lesen könnt.', q: 'Armband Gravur Koordinaten', produkt: dp('B0D2F8PSX6') },
+      { t: 'Fotoalbum eurer Geschichte', price: M, p: 'Vom ersten Date bis heute, mit kleinen Notizen zu jedem Bild. Wirkt am stärksten, wenn ihr schon länger zusammen seid.', q: 'Fotoalbum zum Selbstgestalten Paar', produkt: dp('B08DR1N2F5') },
       { t: 'Puzzle aus eurem Lieblingsfoto', price: M, p: 'Ein Abend Puzzeln zu zweit – und am Ende hängt euer Bild an der Wand.', q: 'Fotopuzzle personalisiert' },
       { t: 'Glas mit 52 Gründen', price: U25, p: 'Kleine Zettel in einem Glas: ein Grund pro Woche, warum du sie oder ihn liebst. Kostet wenig, wird lange aufgehoben.', q: 'Glas Gründe warum ich dich liebe' },
+      { t: '3D-Handabdruck zu zweit', price: M, p: 'Ihr haltet euch an den Händen, formt sie ab und gießt sie aus. Am Ende stehen eure Hände als kleine Skulptur im Regal.', produkt: dp('B088FZRTCG') },
       { t: 'Liebesgedicht als Motiv', price: M, p: 'Klassische Liebesgedichte von Goethe, Rilke und anderen – gestaltet im Schmetterlingsfutter-Shop.', href: 'https://schmetterlingsfutter-poesie.myspreadshop.de', label: 'Zum Poesie-Shop' },
     ] },
     { id: 'fuer-sie', ic: '🌷', jump: 'Für sie', h: 'Ideen, die bei ihr oft gut ankommen', fact: "Schmetterlinge sehen ultraviolettes Licht. Viele Blüten tragen Muster, die nur im UV-Licht sichtbar sind – wie Landebahnen zum Nektar.", intro: 'Natürlich passt vieles davon genauso für ihn – du kennst deinen Schatz am besten.', ideas: [
-      { t: 'Seidenkissenbezug', price: M, p: 'Fühlt sich luxuriös an und ist jeden Abend im Einsatz. Ein Geschenk, das sie täglich an dich erinnert.', q: 'Seidenkissenbezug Maulbeerseide' },
-      { t: 'Duftkerze mit Holzdocht', price: U25, p: 'Knistert leise wie ein Kaminfeuer. Wähle einen Duft, den sie wirklich mag – das zeigt, dass du aufpasst.', q: 'Duftkerze Holzdocht' },
-      { t: 'Wellness-Abend für zu Hause', price: M, p: 'Badezusatz, Gesichtsmaske, Kuschelsocken – am besten mit dem Versprechen, dass du an dem Abend alles andere übernimmst.', q: 'Wellness Geschenkset Frauen' },
-      { t: 'Rose, die monatelang hält', price: M, p: 'Eine haltbar gemachte Rose im Glas. Blüht nicht nach drei Tagen ab.', q: 'Infinity Rose im Glas' },
-      { t: 'Kuscheldecke in XXL', price: M, p: 'Groß genug für zwei. Der Hintergedanke ist ausdrücklich erlaubt.', q: 'Kuscheldecke XXL flauschig' },
+      { t: 'Seidenkissenbezug', price: M, p: 'Fühlt sich luxuriös an und ist jeden Abend im Einsatz. Ein Geschenk, das sie täglich an dich erinnert.', q: 'Seidenkissenbezug Maulbeerseide', produkt: dp('B0B45SFRGG') },
+      { t: 'Duftkerze mit Holzdocht', price: U25, p: 'Knistert leise wie ein Kaminfeuer. Wähle einen Duft, den sie wirklich mag – das zeigt, dass du aufpasst.', q: 'Duftkerze Holzdocht', produkt: dp('B07DJ31Q1C') },
+      { t: 'Wellness-Abend für zu Hause', price: M, p: 'Badezusatz, Gesichtsmaske, Kuschelsocken – am besten mit dem Versprechen, dass du an dem Abend alles andere übernimmst.', q: 'Wellness Geschenkset Frauen', produkt: dp('B0HHN5815F') },
+      { t: 'Rose, die monatelang hält', price: M, p: 'Eine haltbar gemachte Rose im Glas. Blüht nicht nach drei Tagen ab.', q: 'Infinity Rose im Glas', produkt: dp('B0D129W8B5') },
+      { t: 'Kuscheldecke in XXL', price: M, p: 'Groß genug für zwei. Der Hintergedanke ist ausdrücklich erlaubt.', q: 'Kuscheldecke XXL flauschig', produkt: dp('B07DC4ZS8W') },
+      { t: 'Sternenhimmel für das Schlafzimmer', price: M, p: 'Ein kleiner Projektor wirft Sterne und Nebel an die Decke. Licht aus, Sterne an, Gespräche bis spät.', produkt: dp('B0DCYV6CD2') },
       { t: 'Schöne Ausgabe ihres Lieblingsbuchs', price: U25, p: 'Eine Schmuckausgabe des Buchs, das sie immer wieder erwähnt – mit einer Widmung von dir auf der ersten Seite.', q: 'Schmuckausgabe Roman Klassiker' },
     ] },
     { id: 'fuer-ihn', ic: '🧭', jump: 'Für ihn', h: 'Ideen, die bei ihm oft gut ankommen', fact: "Die großen „Augen“ auf den Flügeln des Tagpfauenauges sind ein Bluff: Klappt der Falter sie plötzlich auf, erschrecken Vögel und lassen ihn in Ruhe.", ideas: [
-      { t: 'Portemonnaie mit Gravur', price: M, p: 'Gutes Leder und eine kurze Gravur innen – das trägt er jeden Tag bei sich.', q: 'Geldbörse Herren Leder Gravur' },
+      { t: 'Portemonnaie mit Gravur', price: M, p: 'Gutes Leder und eine kurze Gravur innen – das trägt er jeden Tag bei sich.', q: 'Geldbörse Herren Leder Gravur', produkt: dp('B0DTYWD3B7') },
       { t: 'Tasting-Set zum Teilen', price: M, p: 'Gin, Whisky oder Kaffee zum Probieren. Plant einen gemeinsamen Abend daraus, dann ist es doppelt geschenkt.', q: 'Tasting Set Geschenk Männer' },
       { t: 'Grillbesteck im Koffer', price: M, p: 'Für alle, die am Grill gern das Kommando übernehmen. Solides Edelstahl hält viele Sommer.', q: 'Grillbesteck Set Edelstahl Koffer' },
       { t: 'Holzuhr mit Gravur', price: O60, p: 'Leicht, natürlich und mit einer Botschaft auf der Rückseite, die nur er kennt.', q: 'Holzuhr Herren Gravur' },
-      { t: 'Bartpflege-Set', price: U25, p: 'Öl, Balsam und Kamm in einer schönen Box – praktisch und trotzdem ein kleiner Luxus.', q: 'Bartpflege Set Geschenk' },
-      { t: 'Wasserfester Lautsprecher', price: M, p: 'Für die Dusche, den Grillabend und den nächsten Ausflug zu zweit.', q: 'Bluetooth Lautsprecher wasserdicht' },
+      { t: 'Bartpflege-Set', price: U25, p: 'Öl, Balsam und Kamm in einer schönen Box – praktisch und trotzdem ein kleiner Luxus.', q: 'Bartpflege Set Geschenk', produkt: dp('B08GYDSD72') },
+      { t: 'Wasserfester Lautsprecher', price: M, p: 'Für die Dusche, den Grillabend und den nächsten Ausflug zu zweit.', q: 'Bluetooth Lautsprecher wasserdicht', produkt: dp('B0GPPRPRM5') },
     ] },
     { id: 'erlebnisse', ic: '🎟️', jump: 'Erlebnisse', h: 'Gemeinsam erleben', fact: "Der Distelfalter fliegt jedes Jahr aus Afrika bis nach Europa und zurück – rund 12.000 Kilometer, verteilt auf mehrere Generationen. Kein Falter schafft die Strecke allein, nur gemeinsam.", intro: 'Erlebnisse bleiben oft länger in Erinnerung als Dinge – und ihr habt sie zusammen.', ideas: [
       { t: 'Erlebnisbox für zwei', price: M, p: 'Ihr sucht euch gemeinsam ein Erlebnis aus – von Wellness bis Kanutour. Gut, wenn du dich nicht festlegen willst.', q: 'Erlebnisgeschenk für zwei Box' },
       { t: 'Kochkurs zu zweit', price: O60, p: 'Zusammen schnippeln, probieren, lachen – und danach könnt ihr das Gericht zu Hause nachkochen.', q: 'Erlebnisgutschein Kochkurs für zwei' },
       { t: 'Wochenende zu zweit', price: O60, p: 'Zwei Nächte raus aus dem Alltag. Schon die Vorfreude ist ein Geschenk.', q: 'Hotelgutschein zwei Übernachtungen für zwei' },
-      { t: 'Escape-Spiel für zu Hause', price: U25, p: 'Rätseln unter Zeitdruck zeigt, wie gut ihr als Team seid – ganz ohne Anfahrt.', q: 'Escape Room Spiel für zwei' },
+      { t: 'Escape-Spiel für zu Hause', price: U25, p: 'Rätseln unter Zeitdruck zeigt, wie gut ihr als Team seid – ganz ohne Anfahrt.', q: 'Escape Room Spiel für zwei', produkt: dp('B09GR85FG9') },
+      { t: 'Zwölf Dates in einer Box', price: U25, p: 'Ein Jahr lang jeden Monat ein vorbereitetes Date zum Aufreißen. Ihr müsst nur noch hingehen.', produkt: dp('B0DQM4JX9P') },
       { t: 'Ausflug nach euren Interessen', p: 'In der App findet ihr Erlebnis- und Ausflugsideen, die zu dem passen, was ihr beide mögt.', app: 'Ideen in der App' },
     ] },
     { id: 'kleines-budget', ic: '🪙', jump: 'Kleines Budget', h: 'Kleines Budget, große Wirkung', fact: "Schmetterlinge schmecken mit den Füßen. Landet ein Falter auf einer Blüte, weiß er sofort, ob sich das Naschen lohnt.", ideas: [
-      { t: 'Fragekarten für Paare', price: U25, p: 'Für Abende ohne Handy – und für Antworten, mit denen ihr beide nicht gerechnet habt.', q: 'Fragekarten für Paare', also: { href: '/fragen-fuer-paare/', label: '80 Fragen gratis' } },
-      { t: 'Pärchen-Tassen', price: U25, p: 'Zwei Tassen, die nur zusammen ein Bild ergeben. Der Kaffee am Morgen wird zum kleinen Ritual.', q: 'Pärchen Tassen Set' },
-      { t: 'Collage-Bilderrahmen', price: U25, p: 'Druck eure zehn schönsten Handyfotos aus und gib ihnen endlich einen Platz an der Wand.', q: 'Bilderrahmen Collage mehrere Bilder' },
+      { t: 'Fragekarten für Paare', price: U25, p: 'Für Abende ohne Handy – und für Antworten, mit denen ihr beide nicht gerechnet habt.', q: 'Fragekarten für Paare', produkt: dp('B0CYTH3Y2S'), also: { href: '/fragen-fuer-paare/', label: '80 Fragen gratis' } },
+      { t: 'Pärchen-Tassen', price: U25, p: 'Zwei Tassen, die nur zusammen ein Bild ergeben. Der Kaffee am Morgen wird zum kleinen Ritual.', q: 'Pärchen Tassen Set', produkt: dp('B072MHM7JK') },
+      { t: 'Collage-Bilderrahmen', price: U25, p: 'Druck eure zehn schönsten Handyfotos aus und gib ihnen endlich einen Platz an der Wand.', q: 'Bilderrahmen Collage mehrere Bilder', produkt: dp('B07BY4L1WG') },
       { t: 'Kiste mit Kindheits-Süßigkeiten', price: U25, p: 'Die Naschereien, die er oder sie als Kind geliebt hat. Garantiert ein Lächeln.', q: 'Süßigkeiten Retro Box' },
+      { t: 'Kopfkrauler', price: U25, p: 'Ein Holzgriff mit Drahtfingern, der sanft über den Kopf gleitet. Gänsehaut garantiert – und du darfst kraulen.', produkt: dp('B0BSTDDPGJ') },
+      { t: 'Hoodie-Decke', price: U25, p: 'Pulli und Decke in einem. Für Sofaabende, an denen keiner mehr aufstehen will.', produkt: dp('B093PHTM2N') },
       { t: 'Gutscheine für Liebesdienste', p: 'Massage, Frühstück ans Bett, einmal Abwasch: Gutscheine gestaltest du in der App und schickst sie direkt aufs Handy deines Schatzes. Kostenlos.', app: 'In der App gestalten' },
     ] },
     { id: 'selbstgemacht', ic: '✍️', jump: 'Selbstgemacht', h: 'Kostet nichts, bedeutet viel', fact: "In der Puppe löst sich der Körper der Raupe weitgehend auf und wird ganz neu gebaut. Was am Ende schlüpft, braucht Zeit – wie alles Schöne.", steps: [
@@ -87,25 +94,27 @@ const valentin = {
   lead: 'Am 14. Februar zählt nicht der Preis, sondern die Geste. Hier findest du Geschenke, kleine Überraschungen und Ideen für einen Abend nur für euch.',
   sections: [
     { id: 'fuer-sie', ic: '🌹', jump: 'Für sie', h: 'Für sie', fact: "Schmetterlingsflügel sind mit winzigen Schuppen bedeckt, angeordnet wie Dachziegel. Daher kommt der Puder an den Fingern, wenn man einen Falter berührt – bitte nicht anfassen.", ideas: [
-      { t: 'Rose, die monatelang hält', price: M, p: 'Der Klassiker zum Valentinstag – nur dass er nicht nach drei Tagen welkt.', q: 'Infinity Rose Valentinstag' },
-      { t: 'Kette mit euren Initialen', price: M, p: 'Klein, schlicht und jeden Tag zu tragen. Am schönsten mit beiden Anfangsbuchstaben.', q: 'Kette Initialen Gravur' },
+      { t: 'Rose, die monatelang hält', price: M, p: 'Der Klassiker zum Valentinstag – nur dass er nicht nach drei Tagen welkt.', q: 'Infinity Rose Valentinstag', produkt: dp('B0D129W8B5') },
+      { t: 'Kette mit euren Initialen', price: M, p: 'Klein, schlicht und jeden Tag zu tragen. Am schönsten mit beiden Anfangsbuchstaben.', q: 'Kette Initialen Gravur', produkt: dp('B0FFGVKSDT') },
       { t: 'Richtig gute Pralinen', price: U25, p: 'Klassisch? Ja. Aber dann bitte die besonderen, nicht die von der Tankstelle.', q: 'Pralinen Valentinstag Geschenk' },
-      { t: 'Parfum zum Entdecken', price: M, p: 'Statt einen Duft zu raten: ein Set mit Proben, aus dem sie ihren Liebling findet.', q: 'Parfum Probenset Damen' },
-      { t: 'Briefpapier mit Siegel', price: U25, p: 'Und dann einen echten Liebesbrief schreiben. Der wird aufgehoben.', q: 'Briefpapier Set Siegelwachs' },
+      { t: 'Parfum zum Entdecken', price: M, p: 'Statt einen Duft zu raten: ein Set mit Proben, aus dem sie ihren Liebling findet.', q: 'Parfum Probenset Damen', produkt: dp('B09232XNTX') },
+      { t: 'Briefpapier mit Siegel', price: U25, p: 'Und dann einen echten Liebesbrief schreiben. Der wird aufgehoben.', q: 'Briefpapier Set Siegelwachs', produkt: dp('B0GZP6YHQH') },
     ] },
     { id: 'fuer-ihn', ic: '💙', jump: 'Für ihn', h: 'Für ihn', fact: "Die Männchen des Kleinen Nachtpfauenauges können den Duft eines Weibchens noch aus mehreren Kilometern Entfernung wahrnehmen. Romantik auf Distanz.", ideas: [
-      { t: 'Schlüsselanhänger mit Gravur', price: U25, p: 'Ein Datum oder ein Insider – er hat ihn jeden Tag in der Hand.', q: 'Schlüsselanhänger Gravur Mann' },
-      { t: 'Lederarmband mit Botschaft', price: M, p: 'Unauffällig von außen, innen eine Gravur nur für ihn.', q: 'Lederarmband Herren Gravur' },
+      { t: 'Schlüsselanhänger mit Gravur', price: U25, p: 'Ein Datum oder ein Insider – er hat ihn jeden Tag in der Hand.', q: 'Schlüsselanhänger Gravur Mann', produkt: dp('B0DHPJS4W9') },
+      { t: 'Lederarmband mit Botschaft', price: M, p: 'Unauffällig von außen, innen eine Gravur nur für ihn.', q: 'Lederarmband Herren Gravur', produkt: dp('B0FGPVGDL7') },
       { t: 'Kaffee-Entdeckerset', price: U25, p: 'Sorten aus aller Welt – für gemeinsame Sonntagmorgen.', q: 'Kaffee Probierset Geschenk' },
       { t: 'Grillgewürze im Set', price: U25, p: 'Damit der erste Grillabend im Frühling schon feststeht.', q: 'Grillgewürze Geschenkset' },
-      { t: 'Socken mit eurem Foto', price: U25, p: 'Albern? Genau deshalb wird er lachen.', q: 'Socken mit Foto bedrucken' },
+      { t: 'Socken mit eurem Foto', price: U25, p: 'Albern? Genau deshalb wird er lachen.', q: 'Socken mit Foto bedrucken', produkt: dp('B0HJRZV62H') },
     ] },
     { id: 'zu-zweit', ic: '💞', jump: 'Für euch zwei', h: 'Für euch zwei', fact: "Schon im Februar kann an sonnigen Tagen ein Zitronenfalter fliegen: Er überwintert als fertiger Falter im Freien und übersteht dabei starken Frost.", ideas: [
-      { t: 'Schokoladen-Fondue', price: U25, p: 'Obst schneiden, Schokolade schmelzen, Licht dimmen. Fertig ist das Date.', q: 'Schokoladenfondue Set' },
+      { t: 'Schokoladen-Fondue', price: U25, p: 'Obst schneiden, Schokolade schmelzen, Licht dimmen. Fertig ist das Date.', q: 'Schokoladenfondue Set', produkt: dp('B009K1IGNS') },
       { t: 'Erlebnis für zwei', price: M, p: 'Ihr sucht euch zusammen aus, was ihr erleben wollt – von Wellness bis Abenteuer.', q: 'Erlebnisgeschenk für zwei Box' },
-      { t: 'Spiel für Paare', price: U25, p: 'Ein Abend mit Fragen, Aufgaben und viel Gelächter.', q: 'Spiel für Paare', also: { href: 'https://app.schmetterlingsfutter.de/', label: 'Gratis: Spiele in der App' } },
-      { t: 'Massageöl und Kerzen', price: U25, p: 'Das Geschenk ist eigentlich die Massage. Das Öl ist nur die Ausrede.', q: 'Massageöl Set Paare' },
-      { t: 'Album für euer Jahr', price: U25, p: 'Ab dem 14. Februar füllt ihr es gemeinsam – ein Foto pro Woche.', q: 'Fotoalbum zum Einkleben Paar' },
+      { t: 'Spiel für Paare', price: U25, p: 'Ein Abend mit Fragen, Aufgaben und viel Gelächter.', q: 'Spiel für Paare', produkt: dp('B0HG4BK6RZ'), also: { href: 'https://app.schmetterlingsfutter.de/', label: 'Gratis: Spiele in der App' } },
+      { t: 'Massageöl und Kerzen', price: U25, p: 'Das Geschenk ist eigentlich die Massage. Das Öl ist nur die Ausrede.', q: 'Massageöl Set Paare', produkt: dp('B0FLNVDL81') },
+      { t: 'Date-Würfel', price: U25, p: 'Würfeln, was ihr heute unternehmt. Schluss mit „Was wollen wir machen?“.', produkt: dp('B0GRWP3XPX') },
+      { t: '3D-Handabdruck zu zweit', price: M, p: 'Eure Hände, zusammen abgeformt und ausgegossen. Hält länger als jede Rose.', produkt: dp('B088FZRTCG') },
+      { t: 'Album für euer Jahr', price: U25, p: 'Ab dem 14. Februar füllt ihr es gemeinsam – ein Foto pro Woche.', q: 'Fotoalbum zum Einkleben Paar', produkt: dp('B00SL6I2WI') },
     ] },
     { id: 'zu-hause', ic: '🕯️', jump: 'Abend zu Hause', h: 'Ein Abend zu Hause', fact: "Und die Schmetterlinge im Bauch? Das Kribbeln kommt von Stresshormonen wie Adrenalin, die bei Verliebtheit ausgeschüttet werden – der Körper ist in freudiger Alarmbereitschaft.", steps: [
       '<b>Handys weg, Kerzen an.</b> Eine Stunde ohne Bildschirm ist schon ein Geschenk.',
@@ -200,8 +209,8 @@ const fragen = {
       '<b>Nachfragen statt bewerten.</b> „Wie meinst du das?“ bringt mehr als jeder Kommentar.', '<b>Nichts erzwingen.</b> Wer eine Frage nicht beantworten mag, überspringt sie.',
     ] },
     { id: 'naechster-abend', ic: '🃏', jump: 'Für den nächsten Abend', h: 'Für den nächsten Abend', ideas: [
-      { t: 'Fragekarten zum Anfassen', price: U25, p: 'Eine Box mit Karten für den Tisch – schön für Abende, an denen das Handy ganz wegbleiben soll.', q: 'Fragekarten für Paare' },
-      { t: 'Paar-Buch zum Ausfüllen', price: U25, p: 'Ihr beantwortet Fragen schriftlich und habt am Ende ein Buch über euch.', q: 'Buch zum Ausfüllen für Paare' },
+      { t: 'Fragekarten zum Anfassen', price: U25, p: 'Eine Box mit Karten für den Tisch – schön für Abende, an denen das Handy ganz wegbleiben soll.', q: 'Fragekarten für Paare', produkt: dp('B0CYTH3Y2S') },
+      { t: 'Paar-Buch zum Ausfüllen', price: U25, p: 'Ihr beantwortet Fragen schriftlich und habt am Ende ein Buch über euch.', q: 'Buch zum Ausfüllen für Paare', produkt: dp('B0F43WWWLS') },
       { t: 'Spiele zu zweit', p: 'Zwei Wahrheiten und eine Lüge, Satz für Satz, Schmetterlinge fangen: In der App spielt ihr an einem Handy oder auf zwei. Kostenlos.', app: 'Jetzt spielen' },
     ] },
   ],
@@ -250,11 +259,12 @@ const spiele = {
       { t: 'Schnitzeljagd', p: 'Einer versteckt eine Überraschung, der andere folgt den Hinweisen, die sich nach und nach öffnen.', app: 'Jetzt spielen' },
     ] },
     { id: 'zuhause', ic: '🏠', jump: 'Spieleabend', h: 'Für den Spieleabend zu Hause', ideas: [
-      { t: 'Brettspiel für zwei', price: M, p: 'Viele Brettspiele sind eigens für zwei Personen gemacht und dauern nur eine halbe Stunde.', q: 'Brettspiel für 2 Personen' },
-      { t: 'Kartenspiel für Paare', price: U25, p: 'Mit Aufgaben und Fragen, die nur zu zweit Sinn ergeben.', q: 'Kartenspiel für Paare' },
-      { t: 'Escape-Spiel für zu Hause', price: U25, p: 'Rätseln unter Zeitdruck zeigt, wie gut ihr als Team seid – ganz ohne Anfahrt.', q: 'Escape Room Spiel für zwei' },
+      { t: 'Brettspiel für zwei', price: M, p: 'Viele Brettspiele sind eigens für zwei Personen gemacht und dauern nur eine halbe Stunde.', q: 'Brettspiel für 2 Personen', produkt: dp('B0CSPMT47X') },
+      { t: 'Kartenspiel für Paare', price: U25, p: 'Mit Aufgaben und Fragen, die nur zu zweit Sinn ergeben.', q: 'Kartenspiel für Paare', produkt: dp('B0HG4BK6RZ') },
+      { t: 'Escape-Spiel für zu Hause', price: U25, p: 'Rätseln unter Zeitdruck zeigt, wie gut ihr als Team seid – ganz ohne Anfahrt.', q: 'Escape Room Spiel für zwei', produkt: dp('B09GR85FG9') },
       { t: 'Koop-Spiele für die Konsole', price: M, p: 'Spiele, die man nur gemeinsam schafft. Für Paare, die lieber im Team als gegeneinander spielen.', q: 'Koop Spiele 2 Spieler' },
-      { t: 'Fragekarten für den Tisch', price: U25, p: 'Für Abende, an denen das Handy ganz wegbleiben soll.', q: 'Fragekarten für Paare' },
+      { t: 'Fragekarten für den Tisch', price: U25, p: 'Für Abende, an denen das Handy ganz wegbleiben soll.', q: 'Fragekarten für Paare', produkt: dp('B0CYTH3Y2S') },
+      { t: 'Date-Würfel', price: U25, p: 'Würfeln, was ihr heute unternehmt – vom Picknick bis zum Spieleabend.', produkt: dp('B0GRWP3XPX') },
     ] },
     { id: 'fernbeziehung', ic: '🌍', jump: 'Fernbeziehung', h: 'Spiele für Paare in der Fernbeziehung', steps: [
       '<b>Zwei gekoppelte Handys.</b> In der App spielt ihr gegeneinander, auch wenn ihr in verschiedenen Städten seid.',
@@ -319,8 +329,8 @@ const arten = {
       '<b>Fallobst liegen lassen.</b> Admiral und Co. naschen im Spätsommer gern daran.',
     ], fact: 'Schmetterlinge schmecken mit den Füßen: Landet ein Falter auf einer Blüte, weiß er sofort, ob sich das Naschen lohnt.' },
     { id: 'entdecken', ic: '🔍', jump: 'Entdecken', h: 'Zum Entdecken zu zweit', ideas: [
-      { t: 'Saatgut für eine Schmetterlingswiese', price: U25, p: 'Ein Quadratmeter reicht schon. Säen, warten, gemeinsam zählen, wer zu Besuch kommt.', q: 'Saatgut Schmetterlingswiese heimisch' },
-      { t: 'Bestimmungsbuch für Schmetterlinge', price: U25, p: 'Für Spaziergänge, bei denen ihr endlich wisst, wer da vorbeiflattert.', q: 'Schmetterlinge bestimmen Buch' },
+      { t: 'Saatgut für eine Schmetterlingswiese', price: U25, p: 'Ein Quadratmeter reicht schon. Säen, warten, gemeinsam zählen, wer zu Besuch kommt.', q: 'Saatgut Schmetterlingswiese heimisch', produkt: dp('B0GQHRNHM4') },
+      { t: 'Bestimmungsbuch für Schmetterlinge', price: U25, p: 'Für Spaziergänge, bei denen ihr endlich wisst, wer da vorbeiflattert.', q: 'Schmetterlinge bestimmen Buch', produkt: dp('3440173984') },
       { t: 'Falter fangen – nur virtuell', p: 'In der App sammelt ihr die acht Arten bei der Falterjagd draußen und auf der Heide, ganz ohne Kescher.', app: 'Falterjagd starten' },
     ] },
   ],
@@ -367,7 +377,7 @@ const bauch = {
     { id: 'echte-falter', ic: '🌿', jump: 'Echte Falter', h: 'Und die echten Schmetterlinge?', intro: 'In Deutschland leben rund 3.700 Schmetterlingsarten. Woran du Tagpfauenauge, Zitronenfalter und Admiral erkennst, steht bei unseren <a href="/schmetterlingsarten/">Schmetterlingsarten mit Bildern</a>.', fact: 'Die Männchen des Kleinen Nachtpfauenauges können den Duft eines Weibchens noch aus mehreren Kilometern Entfernung wahrnehmen. Auch Falter wissen, wann es knistert.' },
     { id: 'verschenken', ic: '🎁', h: 'Schmetterlinge zum Verschenken', ideas: [
       { t: 'Kette mit Schmetterling', price: M, p: 'Ein kleiner Anhänger als Erinnerung an das Kribbeln vom Anfang.', q: 'Kette Schmetterling Silber' },
-      { t: 'Eine Wiese für echte Falter', price: U25, p: 'Saatgut für eine Schmetterlingswiese – gemeinsam säen und zusehen, wer einzieht.', q: 'Saatgut Schmetterlingswiese heimisch' },
+      { t: 'Eine Wiese für echte Falter', price: U25, p: 'Saatgut für eine Schmetterlingswiese – gemeinsam säen und zusehen, wer einzieht.', q: 'Saatgut Schmetterlingswiese heimisch', produkt: dp('B0GQHRNHM4') },
       { t: 'Liebesgedicht als Motiv', price: M, p: 'Goethe, Heine und Rilke, gestaltet im Schmetterlingsfutter-Shop.', href: 'https://schmetterlingsfutter-poesie.myspreadshop.de', label: 'Zum Poesie-Shop' },
     ] },
   ],
