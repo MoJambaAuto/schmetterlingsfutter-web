@@ -545,7 +545,8 @@ h.innerHTML='<ul class="ideas"><li class="idea"><h3>'+e(f.text_h)+'</h3><span cl
 // Jeder Link: „Anzeige“ direkt davor, rel="sponsored noopener". Kennungen wie in der App (js/empfehlung.js).
 const PARTNER = [
   { n: 'Jochen Schweizer Arena', t: 'Indoor-Fallschirmspringen, Surfen und Erlebnis-Gutscheine – in Taufkirchen bei München.', u: 'https://t.adcell.com/p/click?promoId=612128&slotId=121138&param0=https%3A%2F%2Fwww.jochen-schweizer-arena.de%2F' },
-  { n: 'Blume Ideal', t: 'Blumensträuße vom Floristen, mit Wunschtermin und 7 Tage Frischegarantie.', u: 'https://t.adcell.com/p/click?promoId=148661&slotId=121138' },
+  // 20.12.2026 (Mo „Amazon-Link nehmen“): Blume Ideal hat bei ADCELL gekündigt – bis Blume Ideal, Fleurop oder Bloomy Days zusagt, Amazon-Suche (Kennung wie in der App).
+  { n: 'Blumensträuße bei Amazon', t: 'Frische Sträuße und Rosen mit Lieferung nach Hause.', u: 'https://www.amazon.de/s?k=Blumenstrau%C3%9F+frisch+Lieferung&tag=schmetterlingsfutter-21' },
   { n: 'monDesire', t: 'Persönliche Poster, Acrylglasbilder und Deko mit euren Fotos.', u: 'https://t.adcell.com/p/click?promoId=367504&slotId=121138' },
   { n: 'Geschenkdiamant', t: 'Ein echter, zertifizierter Diamant mit eurer persönlichen Botschaft – handgefertigt in Pforzheim.', u: 'https://t.adcell.com/p/click?promoId=299432&slotId=121138&param0=https%3A%2F%2Fgeschenkdiamant.de%2F' },
   { n: 'MyHappyMoments', t: 'Aus euren Fotos werden KI-Kunstportraits auf Postern, Leinwänden, Tassen und Kissen – gefertigt in Deutschland.', u: 'https://www.awin1.com/cread.php?awinmid=27221&awinaffid=3152437&clickref=sf-web&ued=https%3A%2F%2Fmyhappymoments.de%2F' },
