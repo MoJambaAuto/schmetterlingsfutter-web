@@ -12,7 +12,8 @@
 - [Datenschutzerklärung](https://app.schmetterlingsfutter.de/privacy.html)
 
 ## Würfelwiese (eigene Spiele-App)
-- [Würfelwiese](https://schmetterlingsfutter.de/wuerfelwiese/): kostenloses Würfelspiel für zwei, an einem Handy oder auf zwei, mit Regeln und Punkten
+- [Würfelwiese](https://schmetterlingsfutter.de/wuerfelwiese/): kostenloses Würfelspiel für zwei an einem Handy, mit Regeln und Punkten
+- [Würfelwiese im Browser spielen](https://app.schmetterlingsfutter.de/wuerfelwiese/): ohne Installation, auch auf dem iPhone
 - [Würfelwiese im Google Play Store](https://play.google.com/store/apps/details?id=de.mojamba.wuerfelwiese)
 
 ## Ratgeber

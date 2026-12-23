@@ -230,21 +230,21 @@ b.addEventListener('click',next);next();})();`,
 
 // 23.12.2026: App-Seite für die Würfelwiese (eigene Android-App, seit Dezember 2026 im Play Store). Auftrag Mo: „mach Würfelwiese bekannt, trag überall ein wie die anderen Apps!“
 const WIESE_PLAY = 'https://play.google.com/store/apps/details?id=de.mojamba.wuerfelwiese';
-const WIESE_WEB = 'https://app.schmetterlingsfutter.de/?zeig=wuerfel';
+const WIESE_WEB = 'https://app.schmetterlingsfutter.de/wuerfelwiese/';
 const wieseKnoepfe = `<p style="display:flex;flex-wrap:wrap;gap:10px;margin:18px 0"><a class="pill" href="${WIESE_PLAY}" target="_blank" rel="noopener">Kostenlos bei Google Play <span aria-hidden="true">→</span></a> <a class="pill ghost" href="${WIESE_WEB}">Im Browser spielen <span aria-hidden="true">→</span></a></p>`;
 const wuerfel = {
   slug: 'wuerfelwiese', ic: '🎲', crumb: 'Würfelwiese', date: '2026-12-23', month: 'Dezember 2026',
   title: 'Würfelwiese: kostenloses Würfelspiel für zwei | Schmetterlingsfutter',
-  desc: 'Würfelwiese ist das kostenlose Würfelspiel für zwei: fünf Würfel, dreizehn Zeilen, an einem Handy oder auf zwei. Für Android bei Google Play und im Browser.',
+  desc: 'Würfelwiese ist das kostenlose Würfelspiel für zwei: fünf Würfel, dreizehn Zeilen, ein Handy. Für Android bei Google Play und direkt im Browser.',
   h1: 'Würfelwiese: das Würfelspiel für zwei',
-  lead: 'Fünf Würfel, dreizehn Zeilen, ihr zwei. Spielt an <b>einem Handy</b> oder auf <b>zwei Handys</b>. Kostenlos und ohne Konto.',
+  lead: 'Fünf Würfel, dreizehn Zeilen, ihr zwei. Würfelt abwechselnd an <b>einem Handy</b>, in der App oder direkt im Browser. Kostenlos und ohne Konto.',
   meta: 'Aus Handy-Zeit wird Zweisamkeit!',
   top: wieseKnoepfe,
   appLd: { '@type': 'MobileApplication', name: 'Würfelwiese: Würfeln zu zweit', operatingSystem: 'Android', applicationCategory: 'GameApplication', installUrl: WIESE_PLAY },
   sections: [
     { id: 'spielen', ic: '📱', jump: 'So spielt ihr', h: 'An einem Handy oder auf zwei', ideas: [
       { t: 'An einem Handy', p: 'Ihr würfelt abwechselnd und gebt das Handy weiter. In der Android-App geht das auch ohne Internet.' },
-      { t: 'Auf zwei Handys', p: 'Code teilen, verbinden, losspielen. Du siehst live, was dein Schatz würfelt, auch wenn ihr gerade nicht am selben Ort seid.' },
+      { t: 'Auf zwei Handys', p: 'Das geht in der Paar-App Schmetterlingsfutter: Handys koppeln, Würfelwiese öffnen, losspielen. Auch wenn ihr gerade nicht am selben Ort seid.', app: 'Schmetterlingsfutter öffnen' },
     ] },
     { id: 'regeln', ic: '📖', jump: 'Regeln', h: 'Die Regeln in einer Minute', steps: [
       '<b>Bis zu dreimal würfeln.</b> Tippe die Würfel an, die du behalten willst.',
@@ -265,9 +265,9 @@ const wuerfel = {
   app: { h: 'Noch mehr Spiele für euch zwei', p: 'Die Würfelwiese kommt aus <b>Schmetterlingsfutter</b>, der kostenlosen App für Paare: mit weiteren Spielen, Paarfragen und kleinen Liebesbotschaften.', btn: 'Schmetterlingsfutter öffnen' },
   faq: [
     ['Kostet die Würfelwiese etwas?', 'Nein. Die App ist kostenlos und braucht kein Konto.'],
-    ['Gibt es die Würfelwiese fürs iPhone?', 'Als eigene App gibt es sie nur für Android. Auf dem iPhone spielt ihr sie im Browser, in der kostenlosen Paar-App <a href="' + WIESE_WEB + '">Schmetterlingsfutter</a>.'],
-    ['Kann man auf zwei Handys spielen?', 'Ja. Einer teilt den Code, der andere gibt ihn ein. Danach seht ihr die Würfe des anderen live.'],
-    ['Welche Daten braucht die App?', 'An einem Handy bleibt alles auf dem Gerät. Beim Spiel auf zwei Handys werden Namen und Spielzüge Ende-zu-Ende verschlüsselt übertragen. Einzelheiten stehen in der <a href="https://app.schmetterlingsfutter.de/datenschutz-wuerfelwiese.html">Datenschutzerklärung der Würfelwiese</a>.'],
+    ['Gibt es die Würfelwiese fürs iPhone?', 'Als eigene App gibt es sie nur für Android. Auf dem iPhone spielt ihr sie <a href="' + WIESE_WEB + '">direkt im Browser</a>, ohne Installation.'],
+    ['Kann man auf zwei Handys spielen?', 'Ja, in der kostenlosen Paar-App <a href="https://app.schmetterlingsfutter.de/?zeig=wuerfel">Schmetterlingsfutter</a>. Dort koppelt ihr eure Handys und spielt gegeneinander.'],
+    ['Welche Daten braucht die App?', 'Wenn ihr an einem Handy spielt, bleiben Namen und Spielstand auf dem Gerät. Einzelheiten zur Android-App stehen in der <a href="https://app.schmetterlingsfutter.de/datenschutz-wuerfelwiese.html">Datenschutzerklärung der Würfelwiese</a>.'],
   ],
   disclose: 'Auf dieser Seite gibt es keine Partnerlinks.',
 };
