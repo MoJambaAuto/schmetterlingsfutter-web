@@ -228,6 +228,50 @@ function next(){var k;do{k=Math.floor(Math.random()*Q.length)}while(k===last&&Q.
 b.addEventListener('click',next);next();})();`,
 };
 
+// 23.12.2026: App-Seite für die Würfelwiese (eigene Android-App, seit Dezember 2026 im Play Store). Auftrag Mo: „mach Würfelwiese bekannt, trag überall ein wie die anderen Apps!“
+const WIESE_PLAY = 'https://play.google.com/store/apps/details?id=de.mojamba.wuerfelwiese';
+const WIESE_WEB = 'https://app.schmetterlingsfutter.de/?zeig=wuerfel';
+const wieseKnoepfe = `<p style="display:flex;flex-wrap:wrap;gap:10px;margin:18px 0"><a class="pill" href="${WIESE_PLAY}" target="_blank" rel="noopener">Kostenlos bei Google Play <span aria-hidden="true">→</span></a> <a class="pill ghost" href="${WIESE_WEB}">Im Browser spielen <span aria-hidden="true">→</span></a></p>`;
+const wuerfel = {
+  slug: 'wuerfelwiese', ic: '🎲', crumb: 'Würfelwiese', date: '2026-12-23', month: 'Dezember 2026',
+  title: 'Würfelwiese: kostenloses Würfelspiel für zwei | Schmetterlingsfutter',
+  desc: 'Würfelwiese ist das kostenlose Würfelspiel für zwei: fünf Würfel, dreizehn Zeilen, an einem Handy oder auf zwei. Für Android bei Google Play und im Browser.',
+  h1: 'Würfelwiese: das Würfelspiel für zwei',
+  lead: 'Fünf Würfel, dreizehn Zeilen, ihr zwei. Spielt an <b>einem Handy</b> oder auf <b>zwei Handys</b>. Kostenlos und ohne Konto.',
+  meta: 'Aus Handy-Zeit wird Zweisamkeit!',
+  top: wieseKnoepfe,
+  appLd: { '@type': 'MobileApplication', name: 'Würfelwiese: Würfeln zu zweit', operatingSystem: 'Android', applicationCategory: 'GameApplication', installUrl: WIESE_PLAY },
+  sections: [
+    { id: 'spielen', ic: '📱', jump: 'So spielt ihr', h: 'An einem Handy oder auf zwei', ideas: [
+      { t: 'An einem Handy', p: 'Ihr würfelt abwechselnd und gebt das Handy weiter. In der Android-App geht das auch ohne Internet.' },
+      { t: 'Auf zwei Handys', p: 'Code teilen, verbinden, losspielen. Du siehst live, was dein Schatz würfelt, auch wenn ihr gerade nicht am selben Ort seid.' },
+    ] },
+    { id: 'regeln', ic: '📖', jump: 'Regeln', h: 'Die Regeln in einer Minute', steps: [
+      '<b>Bis zu dreimal würfeln.</b> Tippe die Würfel an, die du behalten willst.',
+      '<b>Eine freie Zeile wählen.</b> Die Punkte rechnet der Block für dich aus.',
+      '<b>Passt nichts?</b> Dann eine Zeile streichen, sie zählt null Punkte.',
+      '<b>Nach dreizehn Zeilen</b> gewinnt die höhere Summe.',
+    ] },
+    { id: 'punkte', ic: '✍️', jump: 'Punkte', h: 'Was bringt wie viele Punkte?', ideas: [
+      { t: 'Einser bis Sechser', p: 'Die Summe dieser Augen. Ab 63 Punkten gibt es 35 Punkte Bonus.' },
+      { t: 'Dreierpasch und Viererpasch', p: 'Drei oder vier gleiche Würfel, es zählen alle Augen.' },
+      { t: 'Full House', p: 'Drei gleiche und zwei gleiche, 25 Punkte.' },
+      { t: 'Kleine Straße', p: 'Vier in Folge, 30 Punkte.' },
+      { t: 'Große Straße', p: 'Fünf in Folge, 40 Punkte.' },
+      { t: 'Fünf Gleiche', p: '50 Punkte.' },
+      { t: 'Chance', p: 'Passt immer, es zählen alle Augen.' },
+    ] },
+  ],
+  app: { h: 'Noch mehr Spiele für euch zwei', p: 'Die Würfelwiese kommt aus <b>Schmetterlingsfutter</b>, der kostenlosen App für Paare: mit weiteren Spielen, Paarfragen und kleinen Liebesbotschaften.', btn: 'Schmetterlingsfutter öffnen' },
+  faq: [
+    ['Kostet die Würfelwiese etwas?', 'Nein. Die App ist kostenlos und braucht kein Konto.'],
+    ['Gibt es die Würfelwiese fürs iPhone?', 'Als eigene App gibt es sie nur für Android. Auf dem iPhone spielt ihr sie im Browser, in der kostenlosen Paar-App <a href="' + WIESE_WEB + '">Schmetterlingsfutter</a>.'],
+    ['Kann man auf zwei Handys spielen?', 'Ja. Einer teilt den Code, der andere gibt ihn ein. Danach seht ihr die Würfe des anderen live.'],
+    ['Welche Daten braucht die App?', 'An einem Handy bleibt alles auf dem Gerät. Beim Spiel auf zwei Handys werden Namen und Spielzüge Ende-zu-Ende verschlüsselt übertragen. Einzelheiten stehen in der <a href="https://app.schmetterlingsfutter.de/datenschutz-wuerfelwiese.html">Datenschutzerklärung der Würfelwiese</a>.'],
+  ],
+  disclose: 'Auf dieser Seite gibt es keine Partnerlinks.',
+};
+
 // 10.12.2026: neue Seite für die Suche „Spiele für Paare“ (rund 2.900 Suchen/Monat laut OpenRush, Auftrag Mo, S-SF-SEO-KEYWORDS-20261210)
 const spiele = {
   slug: 'spiele-fuer-paare', ic: '🎲', crumb: 'Spiele für Paare', date: '2026-12-10', month: 'Dezember 2026',
@@ -254,7 +298,8 @@ const spiele = {
     { id: 'handy', ic: '📱', jump: 'Fürs Handy', h: 'Spiele für Paare auf dem Handy', intro: 'In <b>Schmetterlingsfutter</b>, der kostenlosen App für Paare, spielt ihr an einem Handy oder auf zwei gekoppelten Handys. Ohne Abo und ohne Anmeldung. Wer verliert, schuldet einen kleinen Liebesdienst.', ideas: [
       { t: 'Zwei Wahrheiten, eine Lüge', p: 'Das Spiel von oben, mit Punkten und Revanche.', app: 'Jetzt spielen' },
       { t: 'Satz für Satz', p: 'Gemeinsam eine Geschichte schreiben, an einem Handy oder auf zwei.', app: 'Jetzt spielen' },
-      { t: 'Würfelwiese, Wanderzug und Königsflug', p: 'Würfeln, Brettspiel-Duell und das älteste Brettspiel der Welt – im Schmetterlings-Kleid.', app: 'Jetzt spielen' },
+      { t: 'Würfelwiese', p: 'Das Würfelspiel für zwei: fünf Würfel, dreizehn Zeilen. In der Paar-App und als eigene kostenlose Android-App.', href: '/wuerfelwiese/', label: 'Zur Würfelwiese' },
+      { t: 'Wanderzug und Königsflug', p: 'Brettspiel-Duell und das älteste Brettspiel der Welt – im Schmetterlings-Kleid.', app: 'Jetzt spielen' },
       { t: 'Gleichklang', p: 'Ihr tippt getrennt an, worauf ihr Lust habt. Angezeigt wird nur, was ihr beide wollt.', app: 'Jetzt spielen' },
       { t: 'Schnitzeljagd', p: 'Einer versteckt eine Überraschung, der andere folgt den Hinweisen, die sich nach und nach öffnen.', app: 'Jetzt spielen' },
     ] },
@@ -483,6 +528,7 @@ export const KANAL = 'https://whatsapp.com/channel/0029Vb9gGpbId7nS5nRT380l';
 export const TELEGRAM = 'https://t.me/papillonsfund';
 // Musik vom Macher der App (Mo 02.12.2026: Spotify-Künstlerseite überall im Multiversum verlinken).
 export const APPS = [
+  { name: 'Würfelwiese', url: 'https://play.google.com/store/apps/details?id=de.mojamba.wuerfelwiese' },
   { name: 'DaloFuerte', url: 'https://dalofuerte.de/' },
   { name: 'Kassenbuch Kompakt', url: 'https://play.google.com/store/apps/details?id=de.mojamba.kassenbuch' },
   { name: 'Fahrtenbuch Kompakt', url: 'https://play.google.com/store/apps/details?id=de.mojamba.fahrtenbuch' },
@@ -572,4 +618,4 @@ const fundeDaten = fundeDatenLesen();
 const funde = fundeSeite(fundeDaten);
 const wichteln = wichtelSeite(fundeDaten, geprueftDatenLesen());
 
-export const PAGES = [geschenke, valentin, fragen, spiele, bauch, arten, wichteln, funde, partner];
+export const PAGES = [geschenke, valentin, fragen, spiele, wuerfel, bauch, arten, wichteln, funde, partner];
