@@ -9,6 +9,16 @@ export const SITE = 'https://schmetterlingsfutter.de';
 // Direktlink zur Produktseite (Keepa-Prüfung 19.12.2026, lieferbar); q bleibt als Rückfall
 const dp = (asin) => 'https://www.amazon.de/dp/' + asin + '/ref=nosim?tag=schmetterlingsfutter-21';
 const U25 = 'kleines Budget', M = 'mittleres Budget', O60 = 'größeres Budget';
+// Partner-Links (Adcell/Awin) für /empfehlungen/ und /valentinstag-geschenke/ – Regeln dazu stehen beim Objekt „partner“.
+const PARTNER = [
+  { n: 'Jochen Schweizer Arena', t: 'Indoor-Fallschirmspringen, Surfen und Erlebnis-Gutscheine – in Taufkirchen bei München.', u: 'https://t.adcell.com/p/click?promoId=612128&slotId=121138&param0=https%3A%2F%2Fwww.jochen-schweizer-arena.de%2F' },
+  // 20.12.2026 (Mo „Amazon-Link nehmen“): Blume Ideal hat bei ADCELL gekündigt – bis Blume Ideal, Fleurop oder Bloomy Days zusagt, Amazon-Suche (Kennung wie in der App).
+  { n: 'Blumensträuße bei Amazon', t: 'Frische Sträuße und Rosen mit Lieferung nach Hause.', u: 'https://www.amazon.de/s?k=Blumenstrau%C3%9F+frisch+Lieferung&tag=schmetterlingsfutter-21' },
+  { n: 'monDesire', t: 'Persönliche Poster, Acrylglasbilder und Deko mit euren Fotos.', u: 'https://t.adcell.com/p/click?promoId=367504&slotId=121138' },
+  { n: 'Geschenkdiamant', t: 'Ein echter, zertifizierter Diamant mit eurer persönlichen Botschaft – handgefertigt in Pforzheim.', u: 'https://t.adcell.com/p/click?promoId=299432&slotId=121138&param0=https%3A%2F%2Fgeschenkdiamant.de%2F' },
+  { n: 'MyHappyMoments', t: 'Aus euren Fotos werden KI-Kunstportraits auf Postern, Leinwänden, Tassen und Kissen – gefertigt in Deutschland.', u: 'https://www.awin1.com/cread.php?awinmid=27221&awinaffid=3152437&clickref=sf-web&ued=https%3A%2F%2Fmyhappymoments.de%2F' },
+];
+const pl = (n) => PARTNER.find((x) => x.n === n).u;
 
 const geschenke = {
   slug: 'geschenkideen-freundin-freund', ic: '🎁', crumb: 'Geschenkideen für Freundin & Freund', date: '2026-11-13', month: 'November 2026',
@@ -85,56 +95,104 @@ const geschenke = {
 };
 
 const valentin = {
-  slug: 'valentinstag-geschenke', ic: '🌹', crumb: 'Valentinstag-Geschenke', date: '2026-11-13', month: 'November 2026',
-  title: 'Valentinstag-Geschenke 2027: Ideen für sie, ihn und euch zwei | Schmetterlingsfutter',
-  desc: 'Valentinstag ist am Sonntag, 14. Februar 2027. Geschenkideen für sie und ihn, Ideen für einen Abend zu Hause und Last-Minute-Ideen, die trotzdem von Herzen kommen.',
+  slug: 'valentinstag-geschenke', ic: '🌹', crumb: 'Valentinstag-Geschenke', pub: '2026-11-13', date: '2026-12-23', month: 'Dezember 2026',
+  title: 'Valentinstag 2027: Geschenke für Männer & Frauen, Sprüche | Schmetterlingsfutter',
+  desc: 'Valentinstag ist am Sonntag, 14. Februar 2027. Geschenke für Männer und Frauen, Ideen zum Selbermachen, Sprüche für WhatsApp und Tipps für die Fernbeziehung.',
   h1: 'Valentinstag-Geschenke für sie, ihn und euch zwei',
-  ogTitle: 'Valentinstag 2027: Geschenkideen mit Herz',
+  ogTitle: 'Valentinstag 2027: Geschenke, Sprüche und Ideen mit Herz',
   top: '<p class="count" id="count">Valentinstag: Sonntag, 14. Februar 2027</p>',
-  lead: 'Am 14. Februar zählt nicht der Preis, sondern die Geste. Hier findest du Geschenke, kleine Überraschungen und Ideen für einen Abend nur für euch.',
+  lead: 'Am 14. Februar zählt nicht der Preis, sondern die Geste. Hier findest du Geschenke, Ideen zum Selbermachen und Sprüche zum Verschicken. <b>2027 fällt der Tag auf einen Sonntag:</b> Ihr habt Zeit füreinander, aber die meisten Läden sind zu.',
   sections: [
-    { id: 'fuer-sie', ic: '🌹', jump: 'Für sie', h: 'Für sie', fact: "Schmetterlingsflügel sind mit winzigen Schuppen bedeckt, angeordnet wie Dachziegel. Daher kommt der Puder an den Fingern, wenn man einen Falter berührt – bitte nicht anfassen.", ideas: [
+    { id: 'fuer-ihn', ic: '💙', jump: 'Für ihn', h: 'Valentinstag-Geschenke für Männer', fact: "Die Männchen des Kleinen Nachtpfauenauges können den Duft eines Weibchens noch aus mehreren Kilometern Entfernung wahrnehmen. Romantik auf Distanz.", ideas: [
+      { t: 'Schlüsselanhänger mit Gravur', price: U25, p: 'Ein Datum oder ein Insider – er hat ihn jeden Tag in der Hand.', q: 'Schlüsselanhänger Gravur Mann', produkt: dp('B0DHPJS4W9') },
+      { t: 'Lederarmband mit Botschaft', price: M, p: 'Unauffällig von außen, innen eine Gravur nur für ihn.', q: 'Lederarmband Herren Gravur', produkt: dp('B0FGPVGDL7') },
+      { t: 'Portemonnaie mit Gravur', price: M, p: 'Eine kurze Zeile innen, die nur er sieht. Jeden Tag dabei.', q: 'Geldbörse Herren Leder Gravur', produkt: dp('B0DTYWD3B7') },
+      { t: 'Massagepistole', price: M, p: 'Für verspannte Schultern nach Sport oder Schreibtischtag. Und du darfst sie auch mal benutzen.', q: 'Massagepistole', produkt: dp('B0B9N2NY9M') },
+      { t: 'Cocktail-Smoker-Set', price: M, p: 'Rauchiger Whisky oder Cocktail wie in der Bar – an eurem eigenen Küchentisch.', q: 'Whiskey Smoker Set', produkt: dp('B0BJV68C17') },
+      { t: 'Socken mit eurem Foto', price: U25, p: 'Albern? Genau deshalb wird er lachen.', q: 'Socken mit Foto bedrucken', produkt: dp('B0HJRZV62H') },
+    ] },
+    { id: 'fuer-sie', ic: '🌹', jump: 'Für sie', h: 'Valentinstag-Geschenke für Frauen', fact: "Schmetterlingsflügel sind mit winzigen Schuppen bedeckt, angeordnet wie Dachziegel. Daher kommt der Puder an den Fingern, wenn man einen Falter berührt – bitte nicht anfassen.", ideas: [
       { t: 'Rose, die monatelang hält', price: M, p: 'Der Klassiker zum Valentinstag – nur dass er nicht nach drei Tagen welkt.', q: 'Infinity Rose Valentinstag', produkt: dp('B0D129W8B5') },
       { t: 'Kette mit euren Initialen', price: M, p: 'Klein, schlicht und jeden Tag zu tragen. Am schönsten mit beiden Anfangsbuchstaben.', q: 'Kette Initialen Gravur', produkt: dp('B0FFGVKSDT') },
       { t: 'Badebomben im Geschenkset', price: U25, p: 'Bunte Badekugeln mit Duft. Wanne voll, Licht aus – und das Handy bleibt draußen.', q: 'Badebomben Geschenkset', produkt: dp('B09TRKPCT1') },
       { t: 'Parfum zum Entdecken', price: M, p: 'Statt einen Duft zu raten: ein Set mit Proben, aus dem sie ihren Liebling findet.', q: 'Parfum Probenset Damen', produkt: dp('B09232XNTX') },
+      { t: 'Seidenkissenbezug', price: M, p: 'Fühlt sich nach Hotel an und ist jede Nacht im Einsatz, nicht nur am 14. Februar.', q: 'Seidenkissenbezug Maulbeerseide', produkt: dp('B0B45SFRGG') },
       { t: 'Briefpapier mit Siegel', price: U25, p: 'Und dann einen echten Liebesbrief schreiben. Der wird aufgehoben.', q: 'Briefpapier Set Siegelwachs', produkt: dp('B0GZP6YHQH') },
     ] },
-    { id: 'fuer-ihn', ic: '💙', jump: 'Für ihn', h: 'Für ihn', fact: "Die Männchen des Kleinen Nachtpfauenauges können den Duft eines Weibchens noch aus mehreren Kilometern Entfernung wahrnehmen. Romantik auf Distanz.", ideas: [
-      { t: 'Schlüsselanhänger mit Gravur', price: U25, p: 'Ein Datum oder ein Insider – er hat ihn jeden Tag in der Hand.', q: 'Schlüsselanhänger Gravur Mann', produkt: dp('B0DHPJS4W9') },
-      { t: 'Lederarmband mit Botschaft', price: M, p: 'Unauffällig von außen, innen eine Gravur nur für ihn.', q: 'Lederarmband Herren Gravur', produkt: dp('B0FGPVGDL7') },
-      { t: 'Massagepistole', price: M, p: 'Löst verspannte Schultern nach Sport oder Schreibtischtag. Und du darfst sie auch mal benutzen.', q: 'Massagepistole', produkt: dp('B0B9N2NY9M') },
-      { t: 'Cocktail-Smoker-Set', price: M, p: 'Rauchiger Whisky oder Cocktail wie in der Bar – an eurem eigenen Küchentisch.', q: 'Whiskey Smoker Set', produkt: dp('B0BJV68C17') },
-      { t: 'Socken mit eurem Foto', price: U25, p: 'Albern? Genau deshalb wird er lachen.', q: 'Socken mit Foto bedrucken', produkt: dp('B0HJRZV62H') },
-    ] },
     { id: 'zu-zweit', ic: '💞', jump: 'Für euch zwei', h: 'Für euch zwei', fact: "Schon im Februar kann an sonnigen Tagen ein Zitronenfalter fliegen: Er überwintert als fertiger Falter im Freien und übersteht dabei starken Frost.", ideas: [
+      { t: 'Zwölf Dates in einer Box', price: U25, p: 'Der Valentinstag ist nur der Anfang: ein vorbereitetes Date für jeden Monat.', q: 'Date Box Paare', produkt: dp('B0DQM4JX9P') },
+      { t: '3D-Handabdruck zu zweit', price: M, p: 'Eure Hände, zusammen abgeformt und ausgegossen. Hält länger als jede Rose.', produkt: dp('B088FZRTCG') },
+      { t: 'Sternenhimmel für das Schlafzimmer', price: M, p: 'Ein kleiner Projektor wirft Sterne an die Decke. Licht aus, hinlegen, reden.', produkt: dp('B0DCYV6CD2') },
       { t: 'Schokoladen-Fondue', price: U25, p: 'Obst schneiden, Schokolade schmelzen, Licht dimmen. Fertig ist das Date.', q: 'Schokoladenfondue Set', produkt: dp('B009K1IGNS') },
-      { t: 'Erlebnis für zwei', price: M, p: 'Ihr sucht euch zusammen aus, was ihr erleben wollt – von Wellness bis Abenteuer.', q: 'Erlebnisgeschenk für zwei Box' },
-      { t: 'Spiel für Paare', price: U25, p: 'Ein Abend mit Fragen, Aufgaben und viel Gelächter.', q: 'Spiel für Paare', produkt: dp('B0HG4BK6RZ'), also: { href: 'https://app.schmetterlingsfutter.de/', label: 'Gratis: Spiele in der App' } },
+      { t: 'Spiel für Paare', price: U25, p: 'Ein Abend mit Fragen, Aufgaben und viel Gelächter.', q: 'Spiel für Paare', produkt: dp('B0HG4BK6RZ'), also: { href: 'https://app.schmetterlingsfutter.de/?zeig=spielen', label: 'Gratis: Spiele in der App' } },
       { t: 'Massageöl und Kerzen', price: U25, p: 'Das Geschenk ist eigentlich die Massage. Das Öl ist nur die Ausrede.', q: 'Massageöl Set Paare', produkt: dp('B0FLNVDL81') },
       { t: 'Date-Würfel', price: U25, p: 'Würfeln, was ihr heute unternehmt. Schluss mit „Was wollen wir machen?“.', produkt: dp('B0GRWP3XPX') },
-      { t: '3D-Handabdruck zu zweit', price: M, p: 'Eure Hände, zusammen abgeformt und ausgegossen. Hält länger als jede Rose.', produkt: dp('B088FZRTCG') },
       { t: 'Album für euer Jahr', price: U25, p: 'Ab dem 14. Februar füllt ihr es gemeinsam – ein Foto pro Woche.', q: 'Fotoalbum zum Einkleben Paar', produkt: dp('B00SL6I2WI') },
+    ] },
+    { id: 'persoenlich', ic: '🖼️', jump: 'Mit Foto & Erlebnis', h: 'Mit eurem Foto oder als Erlebnis', intro: 'Persönliches wird oft erst nach der Bestellung angefertigt. Plane dafür Zeit ein und schau vor dem Kauf auf die Lieferzeit.', ideas: [
+      { t: 'Poster oder Acrylbild mit eurem Foto', p: 'Das Bild, das seit Monaten nur im Handy liegt, bekommt einen Platz an der Wand.', partner: pl('monDesire'), label: 'Zu monDesire' },
+      { t: 'Euer Foto als Kunstportrait', p: 'Aus einem Foto wird ein KI-Kunstportrait, zum Beispiel auf Leinwand, Tasse oder Kissen.', partner: pl('MyHappyMoments'), label: 'Zu MyHappyMoments' },
+      { t: 'Diamant mit Botschaft', p: 'Ein echter Diamant mit eurer persönlichen Nachricht. Etwas für die ganz große Geste.', partner: pl('Geschenkdiamant'), label: 'Zu Geschenkdiamant' },
+      { t: 'Zusammen abheben', p: 'Indoor-Fallschirmspringen oder Surfen in Taufkirchen bei München. Gut für Paare, die lieber etwas erleben.', partner: pl('Jochen Schweizer Arena'), label: 'Zur Jochen Schweizer Arena' },
+    ] },
+    { id: 'selber-machen', ic: '✂️', jump: 'Selber machen', h: 'Valentinstag-Geschenke selber machen', intro: 'Kostet wenig und ist trotzdem das, was in der Schublade aufgehoben wird.', steps: [
+      '<b>Glas mit 14 Gründen.</b> Schreib 14 Zettel: „Ich liebe an dir, dass …“. Je genauer, desto schöner. „Dass du mir immer den letzten Bissen lässt“ schlägt „dass du lieb bist“.',
+      '<b>Wurststrauß.</b> Mini-Salamis, Käsewürfel und kleine Brezeln auf Holzspieße stecken, in Papier wickeln, Schleife drum. Der Blumenstrauß für alle, die lieber essen.',
+      '<b>Öffne-mich-wenn-Briefe.</b> Fünf Umschläge: „… wenn du mich vermisst“, „… wenn du einen schlechten Tag hast“, „… wenn wir gestritten haben“, „… wenn du lachen willst“, „… an unserem Jahrestag“.',
+      '<b>Eure Playlist mit Beipackzettel.</b> Zehn Lieder, zu jedem ein Satz, warum es zu euch gehört.',
+      '<b>Schnitzeljagd durch die Wohnung.</b> Fünf Hinweise an fünf Orte mit Erinnerung, am Ende wartet das Frühstück. Für unterwegs gibt es die <a href="https://app.schmetterlingsfutter.de/?zeig=jagd">Schnitzeljagd in der App</a>.',
+      '<b>Gutscheine für Liebesdienste.</b> Massage, Abwasch, ein Abend ohne Handy. Von Hand geschrieben oder mit den <a href="https://app.schmetterlingsfutter.de/?zeig=gutscheine">Liebes-Gutscheinen in der App</a>.',
+    ], ideas: [
+      { t: 'Buch zum Ausfüllen', price: U25, p: 'Für alle, denen der Anfang schwerfällt: Die Satzanfänge stehen schon da, du ergänzt den Rest.', q: 'Was ich an dir liebe Buch zum Ausfüllen', produkt: dp('3742323741') },
+      { t: 'Gutscheinheft für Paare', price: U25, p: 'Kleine Versprechen zum Abreißen. Einlösen ist Pflicht.', q: 'Gutscheinbuch für Paare', produkt: dp('B0DM9JWV7J') },
+    ] },
+    { id: 'sprueche', ic: '💌', jump: 'Sprüche', h: 'Valentinstag-Sprüche für WhatsApp', intro: 'Alle selbst geschrieben. Antippen, Kontakt auswählen, abschicken.', spr: [
+      'Du bist mein Lieblingsgrund, nach Hause zu kommen.', 'Heute ist Valentinstag. Ich mag dich aber auch an Dienstagen.', 'Mit dir ist sogar Sonntag zu kurz.',
+      'Ich würde dich wieder ansprechen. Jedes Mal.', 'Mein Herz hat nachgezählt: Du bist immer noch die Nummer eins.', 'Alles Liebe zum Valentinstag. Der Rest von mir gehört dir sowieso schon.',
+      'Neben dir wird aus einem normalen Tag einer, den ich behalten will.', 'Danke, dass du bleibst, auch wenn ich morgens noch nicht spreche.',
+    ] },
+    { id: 'sprueche-lustig', ic: '😄', h: 'Lustige Sprüche zum Valentinstag', spr: [
+      'Rosen sind rot, Veilchen sind blau, der Müll steht noch hier, das weißt du genau.', 'Ich liebe dich mehr als Pommes. Aber frag mich nicht, wenn ich Hunger habe.', 'Du bekommst heute mein Herz. Die Decke bleibt bei mir.',
+      'Wir passen zusammen wie Socken aus dem Trockner: nicht ganz gleich, aber ein Paar.', 'Andere kriegen Blumen. Du kriegst mich. Umtausch ausgeschlossen.', 'Ich teile mit dir mein Leben und fast alle meine Snacks.',
+    ] },
+    { id: 'fernbeziehung', ic: '📮', jump: 'Fernbeziehung', h: 'Valentinstag in der Fernbeziehung', intro: 'Am Sonntag kommt in der Regel keine Post. Was am 14. Februar da sein soll, muss also spätestens am Samstag ankommen. Schreib „Erst am 14. öffnen“ drauf.', ideas: [
+      { t: 'Zeitkapsel aufs Handy', p: 'Eine Botschaft, die sofort ankommt, sich aber erst später öffnet. Schickst du sie am <b>7. Februar</b>, kannst du als Öffnungszeit <b>Sonntag, 14. Februar, 19 Uhr</b> wählen. Kostenlos, ihr müsst nur vorher eure Handys verbinden.', app: 'Zeitkapsel in der App' },
+      { t: 'Briefe zum Öffnen, wenn …', price: U25, p: 'Ein Buch voller Umschläge für die Tage, an denen ihr euch nicht seht.', q: 'Briefe öffnen wenn Buch', produkt: dp('3968950232') },
+      { t: 'Dasselbe kochen, zusammen essen', p: 'Gleiches Rezept, gleicher Einkaufszettel, Videoanruf an. Stoßt gemeinsam an. Danach eine Runde <a href="/fragen-fuer-paare/">Fragen für Paare</a>.' },
+      { t: 'Zusammen spielen, getrennt sitzen', p: 'Mit verbundenen Handys spielt ihr in der App gegeneinander, egal wie weit ihr auseinander seid.', app: 'Spiele öffnen' },
+    ], spr: [
+      'Zwischen uns liegen Kilometer. Zwischen unseren Gedanken keiner.', 'Heute stoße ich mit dem Bildschirm an. Bald wieder mit dir.',
     ] },
     { id: 'zu-hause', ic: '🕯️', jump: 'Abend zu Hause', h: 'Ein Abend zu Hause', fact: "Und die Schmetterlinge im Bauch? Das Kribbeln kommt von Stresshormonen wie Adrenalin, die bei Verliebtheit ausgeschüttet werden – der Körper ist in freudiger Alarmbereitschaft.", steps: [
       '<b>Handys weg, Kerzen an.</b> Eine Stunde ohne Bildschirm ist schon ein Geschenk.',
       '<b>Zusammen etwas Neues kochen.</b> Nicht einer für den anderen, sondern beide gemeinsam.',
       '<b>Eure Geschichte erzählen.</b> „Was war dein erster Eindruck von mir?“ – mehr davon bei den <a href="/fragen-fuer-paare/">Fragen für Paare</a>.',
-      '<b>Eine Runde spielen.</b> Zum Beispiel „Zwei Wahrheiten, eine Lüge“ in der App. Wer verliert, schuldet einen kleinen Liebesdienst.',
+      '<b>Eine Runde spielen.</b> Zum Beispiel „Zwei Wahrheiten, eine Lüge“ – mehr Ideen bei den <a href="/spiele-fuer-paare/">Spielen für Paare</a>. Wer verliert, schuldet einen kleinen Liebesdienst.',
       '<b>Drei Dinge aufschreiben</b>, die ihr am anderen liebt – und sie euch vorlesen.',
     ] },
     { id: 'last-minute', ic: '⏰', jump: 'Last Minute', h: 'Last Minute, aber von Herzen', ideas: [
-      { t: 'Frühstück ans Bett', p: 'Valentinstag 2027 ist ein Sonntag – der perfekte Tag dafür. Brötchen holen reicht als Vorbereitung.' },
-      { t: 'Liebesbotschaft aufs Handy', p: 'Ein liebevoller Spruch, ein gekritzeltes Herz oder ein Gedicht – in der App in Sekunden geschickt.', app: 'Botschaft schicken' },
-      { t: 'Gutschein für einen Tag nach deinem Plan', p: 'Selbst geschrieben auf eine schöne Karte. Wird garantiert eingelöst.', app: 'Gutschein in der App' },
+      { t: 'Frühstück ans Bett', price: U25, p: 'Sonntag ist der perfekte Tag dafür. Ein Tablett mit Füßen rettet die Bettwäsche, Brötchen holen reicht als Vorbereitung.', q: 'Frühstückstablett Bett', produkt: dp('B00KYMJLJK') },
+      { t: 'Liebesbotschaft aufs Handy', p: 'Ein liebevoller Spruch, ein gekritzeltes Herz oder ein Gedicht – in der App in Sekunden geschickt.', href: 'https://app.schmetterlingsfutter.de/?zeig=schicken', label: 'Botschaft schicken' },
+      { t: 'Gutschein für einen Tag nach deinem Plan', p: 'Selbst geschrieben auf eine schöne Karte. Wird garantiert eingelöst.', href: 'https://app.schmetterlingsfutter.de/?zeig=gutscheine', label: 'Gutschein in der App' },
+    ] },
+    { id: 'plan', ic: '🗓️', jump: 'Zeitplan', h: 'Wann du was erledigst', steps: [
+      '<b>Bis Ende Januar:</b> alles mit Gravur, Foto oder Namen bestellen.',
+      '<b>Sonntag, 7. Februar:</b> Zeitkapsel verschicken, damit sie sich genau am Valentinstag öffnet. Tisch reservieren.',
+      '<b>Bis Mittwoch, 10. Februar:</b> Päckchen in die Post geben. Bei Fernbeziehung ins Ausland deutlich früher.',
+      '<b>Samstag, 13. Februar:</b> Einkaufen und Blumen holen. Am Sonntag haben die meisten Geschäfte zu.',
+      '<b>Sonntag, 14. Februar:</b> Frühstück ans Bett. Der Rest ergibt sich.',
     ] },
   ],
-  app: { h: 'Nie wieder den Valentinstag vergessen', p: '<b>Schmetterlingsfutter</b> erinnert dich rechtzeitig an Valentinstag, Jahrestag und Geburtstage – und liefert Ideen für jeden Tag dazwischen. Kostenlos.', btn: 'App kostenlos öffnen' },
+  app: { h: 'Nie wieder den Valentinstag vergessen', p: '<b>Schmetterlingsfutter</b> erinnert dich an Valentinstag, Jahrestag und Geburtstage – und liefert Ideen für jeden Tag dazwischen. Kostenlos, ohne Abo, ohne Anmeldung.', btn: 'App kostenlos öffnen' },
+  disclose: '* Werbung / Partnerlink: Kaufst du darüber ein, bekommen wir eine kleine Provision. Am Preis ändert sich für dich nichts. Als Amazon-Partner verdienen wir an qualifizierten Verkäufen. Die Links im Abschnitt „Mit eurem Foto oder als Erlebnis“ laufen über die Partnernetzwerke AdCell (firstlead GmbH) und Awin (AWIN AG); dabei setzt das Netzwerk beim Klick ein Cookie, um den Kauf zuzuordnen. Mehr dazu in der Datenschutzerklärung. Die Ideen wählen wir selbst aus. Budget-Angaben sind grobe Einordnungen, keine Preise.',
   faq: [
     ['Wann ist Valentinstag 2027?', 'Am Sonntag, 14. Februar 2027. Der Valentinstag ist jedes Jahr am 14. Februar.'],
+    ['Ist der Valentinstag ein Feiertag?', 'Nein, in Deutschland ist er kein gesetzlicher Feiertag. 2027 haben trotzdem viele frei, weil er auf einen Sonntag fällt.'],
+    ['Bekomme ich am Sonntag, 14. Februar 2027, noch Blumen?', 'Oft ja, aber nur für kurze Zeit. Ob und wie lange Blumenläden sonntags öffnen dürfen, regelt jedes Bundesland selbst. Ruf vorher an oder hol den Strauß am Samstag.'],
+    ['Was schenkt man einem Mann zum Valentinstag?', 'Etwas, das er benutzt und das trotzdem von dir erzählt: ein Schlüsselanhänger mit eurem Datum, ein Portemonnaie mit Gravur oder ein gemeinsamer Abend nach seinem Plan. Der Wurststrauß geht auch.'],
     ['Muss man zum Valentinstag etwas schenken?', 'Nein. Viele Paare feiern lieber mit Zeit als mit Geschenken. Sprecht vorher kurz ab, was ihr euch vorstellt – dann ist niemand enttäuscht.'],
     ['Was schenke ich, wenn wir erst ein paar Wochen zusammen sind?', 'Etwas Kleines: gute Schokolade, eine Karte mit ehrlichen Zeilen oder ein gemeinsames Date. Große Geschenke haben Zeit.'],
-    ['Woher kommt der Valentinstag?', 'Er ist nach dem heiligen Valentin benannt. Mit der Liebe verbunden wird der Tag seit dem Mittelalter, vor allem in England und Frankreich. In Deutschland wurde er nach dem Zweiten Weltkrieg bekannt.'],
+    ['Woher kommt der Valentinstag?', 'Der 14. Februar war schon früh der Gedenktag des heiligen Valentin. Zum Tag der Liebenden wurde er wahrscheinlich durch den englischen Dichter Geoffrey Chaucer, der um 1382 Vögel am Valentinstag ihre Partner wählen ließ (<a href="https://www.lmu.de/de/newsroom/newsuebersicht/news/ueber-den-ursprung-des-valentinstags-ab679482.html" target="_blank" rel="noopener">LMU München</a>). In Deutschland wurde er erst nach dem Zweiten Weltkrieg bekannt.'],
     ['Was kann ich am Valentinstag mit wenig Geld machen?', 'Ein selbst gekochtes Essen, ein Spaziergang zu eurem Lieblingsort, ein handgeschriebener Brief oder ein Spieleabend. Das wirkt oft mehr als ein teures Geschenk.'],
   ],
   script: `(function(){var e=document.getElementById('count');if(!e)return;var n=new Date();var y=n.getFullYear();var v=new Date(y,1,14);if(n>new Date(y,1,15))v=new Date(y+1,1,14);var t=Math.ceil((v-new Date(n.getFullYear(),n.getMonth(),n.getDate()))/864e5);
@@ -543,14 +601,6 @@ h.innerHTML='<ul class="ideas"><li class="idea"><h3>'+e(f.text_h)+'</h3><span cl
 // Partner-Empfehlungen (Mo 29.11.2026: „Adcell/Awin-Partner auf der Website einbauen“, Ja 19:05).
 // Nur Partner ohne Altersbeschränkung und ohne Partnersuche (18+ und Partnerbörsen bleiben in der App hinter dem Schalter).
 // Jeder Link: „Anzeige“ direkt davor, rel="sponsored noopener". Kennungen wie in der App (js/empfehlung.js).
-const PARTNER = [
-  { n: 'Jochen Schweizer Arena', t: 'Indoor-Fallschirmspringen, Surfen und Erlebnis-Gutscheine – in Taufkirchen bei München.', u: 'https://t.adcell.com/p/click?promoId=612128&slotId=121138&param0=https%3A%2F%2Fwww.jochen-schweizer-arena.de%2F' },
-  // 20.12.2026 (Mo „Amazon-Link nehmen“): Blume Ideal hat bei ADCELL gekündigt – bis Blume Ideal, Fleurop oder Bloomy Days zusagt, Amazon-Suche (Kennung wie in der App).
-  { n: 'Blumensträuße bei Amazon', t: 'Frische Sträuße und Rosen mit Lieferung nach Hause.', u: 'https://www.amazon.de/s?k=Blumenstrau%C3%9F+frisch+Lieferung&tag=schmetterlingsfutter-21' },
-  { n: 'monDesire', t: 'Persönliche Poster, Acrylglasbilder und Deko mit euren Fotos.', u: 'https://t.adcell.com/p/click?promoId=367504&slotId=121138' },
-  { n: 'Geschenkdiamant', t: 'Ein echter, zertifizierter Diamant mit eurer persönlichen Botschaft – handgefertigt in Pforzheim.', u: 'https://t.adcell.com/p/click?promoId=299432&slotId=121138&param0=https%3A%2F%2Fgeschenkdiamant.de%2F' },
-  { n: 'MyHappyMoments', t: 'Aus euren Fotos werden KI-Kunstportraits auf Postern, Leinwänden, Tassen und Kissen – gefertigt in Deutschland.', u: 'https://www.awin1.com/cread.php?awinmid=27221&awinaffid=3152437&clickref=sf-web&ued=https%3A%2F%2Fmyhappymoments.de%2F' },
-];
 const partner = {
   slug: 'empfehlungen', ic: '🎁', crumb: 'Empfehlungen: Partner für Erlebnisse & Geschenke', date: '2026-11-29', month: 'November 2026',
   title: 'Empfehlungen für Paare: Erlebnisse, Blumen & persönliche Geschenke | Schmetterlingsfutter',

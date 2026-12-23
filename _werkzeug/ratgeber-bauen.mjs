@@ -13,6 +13,8 @@ export const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..');
 function link(it) {
   // AE-14 Nachtrag: geprüfter Fund – direkt zur Produktseite (genau ein Amazon-Link je Karte)
   if (it.produkt) return `<p class="anzeige">Anzeige</p><a class="buy" href="${esc(it.produkt)}" target="_blank" rel="sponsored noopener">Bei Amazon ansehen *</a>`;
+  // Partner über Adcell/Awin (kein Amazon): „Anzeige“ direkt vor dem Knopf
+  if (it.partner) return `<p class="anzeige">Anzeige</p><a class="buy" href="${esc(it.partner)}" target="_blank" rel="sponsored noopener">${esc(it.label)} *</a>`;
   if (it.q) return `<a class="buy" href="${esc(amazon(it.q, it.max))}" target="_blank" rel="sponsored noopener">Bei Amazon ansehen *</a>`;
   if (it.app) return `<a class="buy app" href="${APP}">${esc(it.app)} →</a>`;
   if (it.href) return `<a class="buy" href="${esc(it.href)}"${/^https?:/.test(it.href) ? ' target="_blank" rel="noopener"' : ''}>${esc(it.label)} →</a>`;
@@ -49,7 +51,7 @@ export function page(p) {
   const others = PAGES.filter((o) => o.slug !== p.slug);
   const ld = [
     { '@context': 'https://schema.org', '@type': 'Article', headline: p.h1, description: p.desc, inLanguage: 'de-DE',
-      datePublished: p.date, dateModified: p.date, mainEntityOfPage: url, image: SITE + '/og-image.jpg',
+      datePublished: p.pub || p.date, dateModified: p.date, mainEntityOfPage: url, image: SITE + '/og-image.jpg',
       author: { '@type': 'Organization', name: 'Schmetterlingsfutter', url: SITE + '/' },
       publisher: { '@type': 'Organization', name: 'Schmetterlingsfutter', url: SITE + '/' } },
     { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: [
