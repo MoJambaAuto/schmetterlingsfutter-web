@@ -59,11 +59,13 @@ export function page(p) {
       { '@type': 'ListItem', position: 2, name: p.crumb, item: url }] },
     { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: p.faq.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: strip(a) } })) },
   ];
+  // App-Seiten (Würfelwiese): zusätzlich die App selbst auszeichnen, kostenlos
+  if (p.appLd) ld.push({ '@context': 'https://schema.org', ...p.appLd, url, description: p.desc, inLanguage: 'de-DE', offers: { '@type': 'Offer', price: '0', priceCurrency: 'EUR' }, publisher: { '@type': 'Organization', name: 'Schmetterlingsfutter', url: SITE + '/' } });
   const main = `<nav class="crumbs" aria-label="Brotkrumen"><a href="/">Start</a> › ${esc(p.crumb)}</nav>
 <h1>${esc(p.h1)}</h1>
 ${p.top || ''}
 <p class="lead">${p.lead}</p>
-<p class="meta">Aktualisiert im ${esc(p.month)} · Links mit * sind Partnerlinks</p>
+<p class="meta">${p.meta ? esc(p.meta) : `Aktualisiert im ${esc(p.month)} · Links mit * sind Partnerlinks`}</p>
 ${p.sections.filter((s) => s.jump).length > 1 ? `<ul class="jump" aria-label="Inhalt">${p.sections.filter((s) => s.jump).map((s) => `<li><a href="#${s.id}">${s.ic} ${esc(s.jump)}</a></li>`).join('')}</ul>` : ''}
 ${p.sections.map(section).join('\n')}
 <aside class="appbox">

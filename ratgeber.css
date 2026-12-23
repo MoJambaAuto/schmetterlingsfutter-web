@@ -172,3 +172,18 @@ main > .buy{margin-bottom:8px}
 .fund-weiter{margin-top:28px}
 .kanal{margin:14px 0 4px}
 .neu-pruefen{font-size:16px;color:var(--text-muted);font-style:italic;margin:10px 0 4px}
+
+/* Wer würde eher: Mitspiel-Karte, Druckknopf und Druckansicht nur mit der Schuhspiel-Liste */
+.zufall [hidden]{display:none}
+.zufall #we-n{margin:0 0 6px}
+#we{margin-bottom:22px}
+.we-druck{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.we-druck button{font:inherit;font-size:17px;font-weight:700;background:transparent;cursor:pointer}
+@media print{
+  .nur-schuhspiel body{background:#fff;min-height:0}
+  .nur-schuhspiel body>*:not(.wrap),.nur-schuhspiel .wrap>*:not(main),.nur-schuhspiel main>*:not(#schuhspiel),.nur-schuhspiel .we-druck,.nur-schuhspiel #schuhspiel>p{display:none!important}
+  .nur-schuhspiel #schuhspiel{margin:0}
+  .nur-schuhspiel #schuhspiel *{color:#000!important}
+  .nur-schuhspiel .qs{gap:0}
+  .nur-schuhspiel .qs li{background:none;border:0;border-bottom:1px solid #bbb;border-radius:0;padding:3px 0;font-size:12pt;line-height:1.3;break-inside:avoid}
+}

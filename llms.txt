@@ -11,9 +11,15 @@
 - [Google Play Store](https://play.google.com/store/apps/details?id=de.mojamba.schmetterlingsfutter)
 - [Datenschutzerklärung](https://app.schmetterlingsfutter.de/privacy.html)
 
+## Würfelwiese (eigene Spiele-App)
+- [Würfelwiese](https://schmetterlingsfutter.de/wuerfelwiese/): kostenloses Würfelspiel für zwei an einem Handy, mit Regeln und Punkten
+- [Würfelwiese im Browser spielen](https://app.schmetterlingsfutter.de/wuerfelwiese/): ohne Installation, auch auf dem iPhone
+- [Würfelwiese im Google Play Store](https://play.google.com/store/apps/details?id=de.mojamba.wuerfelwiese)
+
 ## Ratgeber
 - [Fragen für Paare](https://schmetterlingsfutter.de/fragen-fuer-paare/): 80 Fragen an den Partner und eine Zufallsfrage
 - [Spiele für Paare](https://schmetterlingsfutter.de/spiele-fuer-paare/): ohne Material, fürs Handy, für den Spieleabend und die Fernbeziehung
+- [Wer würde eher? Fragen für Paare](https://schmetterlingsfutter.de/wer-wuerde-eher/): Fragen nach Stimmung und 30 Fragen fürs Schuhspiel auf der Hochzeit
 - [Geschenkideen für Freundin und Freund](https://schmetterlingsfutter.de/geschenkideen-freundin-freund/)
 - [Valentinstag-Geschenke](https://schmetterlingsfutter.de/valentinstag-geschenke/)
 - [Schmetterlinge im Bauch](https://schmetterlingsfutter.de/schmetterlinge-im-bauch/): was dahintersteckt
