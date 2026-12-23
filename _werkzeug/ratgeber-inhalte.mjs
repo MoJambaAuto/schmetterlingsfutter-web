@@ -203,7 +203,7 @@ const fragen = {
     { id: 'lustig', ic: '😄', jump: 'Lustig', h: 'Lustige Fragen', qs: QS.lustig },
     { id: 'lange-zusammen', ic: '🗺️', jump: 'Lange zusammen', h: 'Für Paare, die schon lange zusammen sind', fact: "Manche Falter kehren über Generationen an dieselben Orte zurück. Der Admiral etwa zieht im Herbst nach Süden, seine Nachkommen kommen im Frühling wieder.", intro: 'Auch nach Jahren gibt es Neues zu entdecken.', qs: QS.lange },
     { id: 'zukunft', ic: '✨', jump: 'Zukunft', h: 'Fragen über eure Zukunft', qs: QS.zukunft },
-    { id: 'wer-wuerde-eher', ic: '🎲', jump: 'Wer würde eher', h: 'Wer von uns würde eher …', intro: 'Beide zeigen gleichzeitig auf sich oder den anderen – und dann wird diskutiert.', qs: QS.eher },
+    { id: 'wer-wuerde-eher', ic: '🎲', jump: 'Wer würde eher', h: 'Wer von uns würde eher …', intro: 'Beide zeigen gleichzeitig auf sich oder den anderen – und dann wird diskutiert. Mehr davon, auch fürs Schuhspiel zur Hochzeit: <a href="/wer-wuerde-eher/">Wer würde eher? Fragen für Paare</a>.', qs: QS.eher },
     { id: 'so-gehts', ic: '💡', h: 'So wird daraus ein schöner Abend', steps: [
       '<b>Handys weg</b> – oder nur eins, für die Zufallsfrage oben.', '<b>Abwechselnd fragen</b>, und beide antworten.',
       '<b>Nachfragen statt bewerten.</b> „Wie meinst du das?“ bringt mehr als jeder Kommentar.', '<b>Nichts erzwingen.</b> Wer eine Frage nicht beantworten mag, überspringt sie.',
@@ -238,7 +238,7 @@ const spiele = {
   lead: 'Ein Spiel zu zweit macht aus einem normalen Abend etwas Besonderes. Hier findet ihr <b>Spiele für Paare</b>, die sofort gehen, ein paar mit Stift und Zettel, Spiele fürs Handy und Ideen für den nächsten Spieleabend.',
   sections: [
     { id: 'ohne-material', ic: '🙌', jump: 'Ohne Material', h: 'Spiele für Paare ohne Material', intro: 'Geht überall: auf dem Sofa, im Auto, beim Warten im Restaurant.', ideas: [
-      { t: 'Wer von uns würde eher …', p: 'Einer liest eine Frage vor, beide zeigen gleichzeitig auf sich oder den anderen. Die Diskussion danach ist der eigentliche Spaß.', href: '/fragen-fuer-paare/#wer-wuerde-eher', label: 'Fragen dazu' },
+      { t: 'Wer von uns würde eher …', p: 'Einer liest eine Frage vor, beide zeigen gleichzeitig auf sich oder den anderen. Die Diskussion danach ist der eigentliche Spaß.', href: '/wer-wuerde-eher/', label: 'Alle Fragen dazu' },
       { t: 'Zwei Wahrheiten, eine Lüge', p: 'Erzählt abwechselnd drei Dinge über euch – eins davon ist erfunden. Wer die Lüge findet, bekommt einen Punkt.' },
       { t: 'Wie gut kennst du mich?', p: 'Abwechselnd Fragen über sich selbst stellen: Lieblingsessen, erstes Konzert, größte Angst. Für jede richtige Antwort gibt es einen Punkt.', href: '/fragen-fuer-paare/', label: 'Fragen für Paare' },
       { t: 'Satz für Satz', p: 'Ihr erzählt gemeinsam eine Geschichte, jeder sagt abwechselnd nur einen Satz. Meist endet sie ganz anders als gedacht.' },
@@ -280,6 +280,99 @@ const spiele = {
     ['Welche Spiele eignen sich für eine Fernbeziehung?', 'Spiele über zwei gekoppelte Handys, eine Frage des Tages per Nachricht oder eine Geschichte, die ihr Satz für Satz gemeinsam schreibt.'],
     ['Wie funktionieren die Links mit Sternchen?', 'Das sind Partnerlinks zu Amazon. Kaufst du darüber ein, bekommen wir eine kleine Provision. Für dich ändert sich nichts.'],
   ],
+};
+
+// 23.12.2026: neue Seite für „Wer würde eher Fragen“ mit Paar- und Hochzeitsabsicht (Auftrag Mo). Suchen/Monat laut OpenRush DE:
+// wer würde eher fragen paare 170, … beziehung 110, … hochzeit 260, schuhspiel hochzeit fragen 390. Der große Begriff (6.600) meint meist Party und Trinkspiel.
+// Die Fragen sind eigene und stehen bewusst NICHT im App-Spiel (js/kennen.js, WER): Wer weiterspielt, bekommt dort neue.
+const WE = {
+  alltag: [
+    'den Einkaufszettel schreiben und ihn dann zu Hause liegen lassen', 'die leere Milchpackung zurück in den Kühlschrank stellen', 'die Spülmaschine noch einmal umräumen, weil es „so nicht geht“', 'beim Aufräumen alte Fotos finden und zwei Stunden hängen bleiben',
+    'zehn Minuten vor der Abfahrt noch schnell duschen', 'jedes Paket sofort aufreißen', 'die Heizung heimlich höher drehen', 'beim Kochen jeden Topf benutzen, den ihr habt',
+    'eine Nachricht im Kopf beantworten und sie nie abschicken', 'im Supermarkt mit drei Sachen mehr als geplant an der Kasse stehen', 'sonntags als Erstes wach sein', 'das Ladekabel vom anderen „ausleihen“',
+    'die Gebrauchsanleitung wirklich lesen', 'bei der Parkplatzsuche die Ruhe bewahren', 'den Müll so lange stapeln, bis er von allein steht', 'den Handwerker anrufen, statt es selbst zu versuchen',
+  ],
+  lustig: [
+    'jemandem zurückwinken, der gar nicht gemeint war', 'gegen eine Glastür laufen und sich bei ihr entschuldigen', 'dem Chef eine Nachricht schicken, die für den Schatz gedacht war', 'einen Witz erzählen und vor der Pointe selbst loslachen',
+    'an einer Tür ziehen, auf der groß „Drücken“ steht', 'bei „Guten Appetit“ dem Kellner „Danke, ebenso“ antworten', 'den ganzen Tag mit dem Pullover auf links herumlaufen', 'im Zoo mehr Quatsch machen als die Affen',
+    'eine Zombie-Apokalypse nur deshalb überleben, weil er oder sie verschlafen hat', 'sich beim Verstecken durch Kichern verraten', 'beim Karaoke das Mikrofon nicht mehr hergeben', 'einen Namen dreimal hören und trotzdem nachfragen müssen',
+    'mit dem Staubsaugerroboter schimpfen', 'im Videoanruf minutenlang stumm geschaltet weiterreden', 'beim Bowling die Kugel nach hinten werfen', 'im Urlaub nach zwei Tagen mit falschem Akzent sprechen',
+  ],
+  beziehung: [
+    'nach einem Streit den ersten Schritt machen', 'einen kleinen Zettel in die Jackentasche des anderen schmuggeln', 'das Datum vom ersten Kuss noch wissen', 'merken, dass der andere einen schlechten Tag hatte, bevor ein Wort fällt',
+    'Suppe ans Bett bringen, wenn der andere krank ist', 'vor Freunden vom anderen schwärmen', 'das letzte Stück Kuchen freiwillig abgeben', 'ein ganzes Wochenende heimlich planen',
+    'alte Nachrichten von euch noch einmal lesen', 'in der Schlange an der Kasse die Hand des anderen nehmen', 'beim Abschied am Bahnhof weinen', 'den Lieblingssatz des anderen übernehmen, ohne es zu merken',
+    'einen neuen Kosenamen erfinden, der leider bleibt', 'nachgeben, obwohl er oder sie recht hat', 'zuerst „Ich vermisse dich“ schreiben', 'ein Foto von euch als Hintergrundbild einstellen',
+  ],
+  prickelnd: [
+    'im Aufzug einen Kuss riskieren', 'mitten im Film das Interesse am Film verlieren', 'den anderen quer durch den Raum mit einem Blick nervös machen', 'zu einem Mitternachtsbad im See überreden',
+    'eine Massage anbieten und nach zwei Minuten selbst eine wollen', 'beim ersten Date schon an den ersten Kuss gedacht haben', 'eine Nachricht schicken, bei der der andere rot wird', 'die Party früher verlassen wollen, um allein zu sein',
+    'beim langsamen Lied zum Tanzen auffordern', 'sich für einen ganz normalen Dienstag schick machen', 'beim Gutenachtkuss „nur noch einen“ sagen', 'dem anderen beim Kochen von hinten die Arme um den Bauch legen',
+  ],
+  tief: [
+    'für einen Traum in ein anderes Land ziehen', 'um Hilfe bitten, wenn es schwierig wird', 'eine große Entscheidung aus dem Bauch heraus treffen', 'einem Fremden den letzten Regenschirm schenken',
+    'für die eigene Meinung aufstehen, auch wenn alle anderer Ansicht sind', 'einen sicheren Job für ein Herzensprojekt aufgeben', 'sich Sorgen machen und nichts davon sagen', 'nach Jahren noch einmal etwas ganz Neues lernen',
+    'das Handy für eine Woche freiwillig weglegen', 'einem alten Freund nach langer Funkstille schreiben',
+  ],
+};
+// Schuhspiel: ganze Fragen, weil sie laut vorgelesen werden. Nichts über frühere Beziehungen, Geld, Kinderwunsch oder Familienstreit – es hören alle Gäste zu.
+const SCHUH = [
+  'Wer hat den ersten Schritt gemacht?', 'Wer hat zuerst „Ich liebe dich“ gesagt?', 'Wer war beim ersten Date nervöser?', 'Wer wusste zuerst, dass es ernst ist?', 'Wer hat heute Morgen länger im Bad gebraucht?',
+  'Wer hatte vor der Trauung mehr Lampenfieber?', 'Wer hat bei den Hochzeitsvorbereitungen öfter „Mach du mal“ gesagt?', 'Wer hätte die Ringe eher zu Hause vergessen?', 'Wer hat heute schon öfter geweint?', 'Wer hat das letzte Wort?',
+  'Wer kocht besser?', 'Wer behauptet, besser zu kochen?', 'Wer fährt besser Auto?', 'Wer ist der schlimmere Beifahrer?', 'Wer findet zu Hause wirklich alles wieder?',
+  'Wer braucht länger, um im Restaurant zu bestellen?', 'Wer schnarcht lauter?', 'Wer ist morgens besser gelaunt?', 'Wer kommt eher zu spät?', 'Wer lacht mehr über die eigenen Witze?',
+  'Wer würde eher den ersten Hochzeitstag vergessen?', 'Wer würde eher ein verletztes Tier mit nach Hause bringen?', 'Wer würde in den Flitterwochen eher den Reisepass verlegen?', 'Wer würde eher eine Tanzstunde schwänzen?', 'Wer würde eher heimlich das letzte Stück Hochzeitstorte essen?',
+  'Wer kann besser trösten?', 'Wer plant die schöneren Überraschungen?', 'Wer sagt öfter „Entschuldigung“?', 'Wer bringt den anderen öfter zum Lachen?', 'Wer hat heute das größere Glück gehabt?',
+];
+const WE_ALLE = Object.values(WE).flat().length + SCHUH.length;
+const we = (k) => WE[k].map((x) => '… ' + x + '?');
+
+const werWuerdeEher = {
+  slug: 'wer-wuerde-eher', ic: '🙋', crumb: 'Wer würde eher? Fragen für Paare', date: '2026-12-23', month: 'Dezember 2026',
+  title: 'Wer würde eher? ' + WE_ALLE + ' Fragen für Paare und Hochzeit | Schmetterlingsfutter',
+  desc: WE_ALLE + ' „Wer würde eher“-Fragen für Paare: lustig, romantisch, prickelnd und tiefgründig. Dazu ' + SCHUH.length + ' Fragen fürs Schuhspiel auf der Hochzeit, zum Ausdrucken.',
+  h1: 'Wer würde eher? Fragen für Paare',
+  ogTitle: 'Wer würde eher? ' + WE_ALLE + ' Fragen für Paare und fürs Schuhspiel',
+  lead: 'Lest eine Frage vor, zählt bis drei und zeigt <b>gleichzeitig</b> auf die Person, die gemeint ist. Seid ihr euch einig? Probiert es gleich hier aus: zehn Fragen, dann seht ihr euer Ergebnis.',
+  top: `<div class="zufall" id="we"><p class="klein" id="we-n">Frage 1 von 10</p><p class="frage" id="we-f" aria-live="polite">Wer würde eher ${WE.alltag[0]}?</p><div class="row"><button class="pill" id="we-ja" type="button">Einig 💞</button><button class="pill" id="we-nein" type="button">Verschieden 😄</button><button class="pill ghost" id="we-neu" type="button">Andere Frage</button></div></div>`,
+  sections: [
+    { id: 'alltag', ic: '🏠', jump: 'Alltag', h: 'Wer würde eher … im Alltag', intro: 'Zum Warmwerden. Hier wisst ihr die Antwort meistens sofort.', qs: we('alltag') },
+    { id: 'lustig', ic: '😄', jump: 'Lustig & peinlich', h: 'Lustige und peinliche „Wer würde eher“-Fragen', qs: we('lustig') },
+    { id: 'beziehung', ic: '💞', jump: 'Beziehung', h: 'Wer würde eher: Fragen zur Beziehung', intro: 'Hier wird es romantisch. Erzählt euch ruhig, warum ihr so geantwortet habt.', qs: we('beziehung') },
+    { id: 'prickelnd', ic: '🔥', jump: 'Prickelnd', h: 'Prickelnde Fragen für zwei', intro: 'Mit einem Augenzwinkern und ohne dass jemand rot werden muss. Na ja, fast.', qs: we('prickelnd') },
+    { id: 'tiefgruendig', ic: '🌙', jump: 'Tiefgründig', h: 'Tiefgründige „Wer würde eher“-Fragen', intro: 'Weniger zum Lachen, mehr zum Reden. Mehr davon findet ihr bei den <a href="/fragen-fuer-paare/">Fragen für Paare</a>.', qs: we('tief') },
+    { id: 'schuhspiel', ic: '👠', jump: 'Hochzeit & Schuhspiel', h: 'Schuhspiel zur Hochzeit: ' + SCHUH.length + ' Fragen ans Brautpaar', intro: 'Das Schuhspiel ist „Wer würde eher“ für die Hochzeitsfeier, manche sagen auch Übereinstimmungsspiel. Alle Fragen sind so gewählt, dass die Großeltern mithören können.', qs: SCHUH,
+      html: '<div class="row we-druck"><button class="buy" id="we-druck" type="button">Schuhspiel-Fragen drucken 🖨️</button><a class="buy app" href="https://wa.me/?text=' + encodeURIComponent('Fragen fürs Schuhspiel 👠👞 https://schmetterlingsfutter.de/wer-wuerde-eher/#schuhspiel') + '" target="_blank" rel="noopener">An die Trauzeugen schicken →</a></div>' },
+    { id: 'ablauf', ic: '💡', jump: 'So läuft das Schuhspiel', h: 'So läuft das Schuhspiel ab', steps: [
+      '<b>Zwei Stühle, Rücken an Rücken.</b> Das Brautpaar setzt sich so, dass es sich nicht sehen kann.',
+      '<b>Schuhe tauschen.</b> Beide ziehen die Schuhe aus und halten je einen eigenen und einen vom anderen in der Hand.',
+      '<b>Eine Person liest vor,</b> zum Beispiel jemand von den Trauzeugen. Nach jeder Frage hebt das Paar gleichzeitig den Schuh der Person, die gemeint ist.',
+      '<b>Kurz halten.</b> 15 bis 20 Fragen und rund zehn Minuten reichen, sonst werden die Gäste unruhig. Sucht euch also die besten aus der Liste aus.',
+      '<b>Mit etwas Schönem aufhören.</b> Die letzten Fragen der Liste passen gut als Schluss.',
+    ] },
+    { id: 'naechster-abend', ic: '🎲', jump: 'Weiterspielen', h: 'Weiterspielen zu zweit', ideas: [
+      { t: 'Heimlich tippen in der App', p: 'In Schmetterlingsfutter tippt ihr verdeckt, an einem Handy oder auf zwei. Danach seht ihr, wie einig ihr euch seid. Mit 100 anderen Fragen, kostenlos und ohne Konto.', href: 'https://app.schmetterlingsfutter.de/?zeig=wer', label: '„Wer würde eher“ spielen' },
+      { t: 'Mehr Spiele für zwei', p: 'Ohne Material, mit Stift und Zettel oder auf dem Handy.', href: '/spiele-fuer-paare/', label: 'Spiele für Paare' },
+      { t: 'Fragekarten für den Tisch', price: U25, p: 'Für Abende, an denen das Handy ganz wegbleiben soll.', q: 'Fragekarten für Paare', produkt: dp('B0CYTH3Y2S') },
+      { t: 'Kartenspiel für Paare', price: U25, p: 'Mit Aufgaben und Fragen, die nur zu zweit Sinn ergeben.', q: 'Kartenspiel für Paare', produkt: dp('B0HG4BK6RZ') },
+    ] },
+  ],
+  app: { h: 'Wie einig seid ihr euch wirklich?', p: 'Beim Zeigen schielt man gern. In der App <b>Schmetterlingsfutter</b> tippt ihr heimlich und seht erst danach, was der andere denkt. Kostenlos, ohne Abo, ohne Konto.', btn: 'App kostenlos öffnen' },
+  faq: [
+    ['Wie spielt man „Wer würde eher“ zu zweit?', 'Eine Person liest die Frage vor, ihr zählt bis drei und zeigt gleichzeitig auf euch selbst oder auf den anderen. Zeigt ihr beide auf dieselbe Person, seid ihr euch einig. Wenn nicht, erzählt jeder, warum.'],
+    ['Wie viele Fragen braucht man für das Schuhspiel?', '15 bis 20 Fragen reichen. Das dauert rund zehn Minuten, und die Gäste bleiben dabei. Legt zwei oder drei Fragen als Reserve bereit.'],
+    ['Welche Fragen gehören nicht ins Schuhspiel?', 'Alles, was vor den Gästen wehtun kann: frühere Beziehungen, Geld, Kinderwunsch und Streit in der Familie. Fragt im Zweifel vorher bei jemandem nach, der das Paar gut kennt.'],
+    ['Kann man „Wer würde eher“ auch in einer Fernbeziehung spielen?', 'Ja. Im Videoanruf haltet ihr einen Zettel mit „Ich“ oder „Du“ in die Kamera. In der App Schmetterlingsfutter geht es auch über zwei gekoppelte Handys.'],
+    ['Wie funktionieren die Links mit Sternchen?', 'Das sind Partnerlinks zu Amazon. Kaufst du darüber ein, bekommen wir eine kleine Provision. Für dich ändert sich nichts.'],
+  ],
+  script: `(function(){var Q=${JSON.stringify(Object.values(WE).flat())};var $=function(i){return document.getElementById(i)},f=$('we-f'),n=$('we-n'),ja=$('we-ja'),nein=$('we-nein'),neu=$('we-neu'),r=[],z=0,e=0,ende=false;
+function zieh(){if(!r.length){r=Q.slice();for(var i=r.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=r[i];r[i]=r[j];r[j]=t}}return r.pop()}
+function zeig(){n.textContent='Frage '+(z+1)+' von 10';f.textContent='Wer würde eher '+zieh()+'?'}
+function los(){z=0;e=0;ende=false;ja.hidden=nein.hidden=false;neu.textContent='Andere Frage';zeig()}
+function antwort(x){if(ende)return;z++;if(x)e++;if(z<10)return zeig();ende=true;n.textContent='Euer Ergebnis';
+f.textContent=e+' von 10 Mal einig. '+(e>7?'Ihr kennt euch richtig gut!':e>4?'Eine schöne Mischung.':'Da gibt es noch viel zu erzählen!');ja.hidden=nein.hidden=true;neu.textContent='Nochmal spielen';neu.focus()}
+ja.addEventListener('click',function(){antwort(true)});nein.addEventListener('click',function(){antwort(false)});neu.addEventListener('click',function(){ende?los():zeig()});los();
+var d=$('we-druck'),k=document.documentElement;d.addEventListener('click',function(){k.classList.add('nur-schuhspiel');window.print()});addEventListener('afterprint',function(){k.classList.remove('nur-schuhspiel')});})();`,
 };
 
 const C = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/';
@@ -572,4 +665,4 @@ const fundeDaten = fundeDatenLesen();
 const funde = fundeSeite(fundeDaten);
 const wichteln = wichtelSeite(fundeDaten, geprueftDatenLesen());
 
-export const PAGES = [geschenke, valentin, fragen, spiele, bauch, arten, wichteln, funde, partner];
+export const PAGES = [geschenke, valentin, fragen, spiele, werWuerdeEher, bauch, arten, wichteln, funde, partner];
