@@ -302,7 +302,7 @@ const wuerfel = {
   sections: [
     { id: 'spielen', ic: '📱', jump: 'So spielt ihr', h: 'An einem Handy oder auf zwei', ideas: [
       { t: 'An einem Handy', p: 'Ihr würfelt abwechselnd und gebt das Handy weiter. In der Android-App geht das auch ohne Internet.' },
-      { t: 'Auf zwei Handys', p: 'Das geht in der Paar-App Schmetterlingsfutter: Handys koppeln, Würfelwiese öffnen, losspielen. Auch wenn ihr gerade nicht am selben Ort seid.', app: 'Schmetterlingsfutter öffnen' },
+      { t: 'Auf zwei Handys', p: 'Öffnet die <a href="https://app.schmetterlingsfutter.de/wuerfelwiese/">Würfelwiese im Browser</a> und schickt eurem Schatz den Einladungs-Link. Es geht auch in der Paar-App Schmetterlingsfutter.', app: 'Schmetterlingsfutter öffnen' },
     ] },
     { id: 'regeln', ic: '📖', jump: 'Regeln', h: 'Die Regeln in einer Minute', steps: [
       '<b>Bis zu dreimal würfeln.</b> Tippe die Würfel an, die du behalten willst.',
@@ -324,7 +324,7 @@ const wuerfel = {
   faq: [
     ['Kostet die Würfelwiese etwas?', 'Nein. Die App ist kostenlos und braucht kein Konto.'],
     ['Gibt es die Würfelwiese fürs iPhone?', 'Als eigene App gibt es sie nur für Android. Auf dem iPhone spielt ihr sie <a href="' + WIESE_WEB + '">direkt im Browser</a>, ohne Installation.'],
-    ['Kann man auf zwei Handys spielen?', 'Ja, in der kostenlosen Paar-App <a href="https://app.schmetterlingsfutter.de/?zeig=wuerfel">Schmetterlingsfutter</a>. Dort koppelt ihr eure Handys und spielt gegeneinander.'],
+    ['Kann man auf zwei Handys spielen?', 'Ja, <a href="https://app.schmetterlingsfutter.de/wuerfelwiese/">direkt im Browser</a>: Einer schickt den Einladungs-Link, der andere öffnet ihn. Es geht auch in der kostenlosen Paar-App <a href="https://app.schmetterlingsfutter.de/?zeig=wuerfel">Schmetterlingsfutter</a>.'],
     ['Welche Daten braucht die App?', 'Wenn ihr an einem Handy spielt, bleiben Namen und Spielstand auf dem Gerät. Einzelheiten zur Android-App stehen in der <a href="https://app.schmetterlingsfutter.de/datenschutz-wuerfelwiese.html">Datenschutzerklärung der Würfelwiese</a>.'],
   ],
   disclose: 'Auf dieser Seite gibt es keine Partnerlinks.',
