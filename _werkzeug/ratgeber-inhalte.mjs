@@ -160,6 +160,8 @@ const valentin = {
       { t: 'Das Wenn-Buch', price: U25, p: 'Ein Buch zum Selbstgestalten für die Tage, an denen ihr euch nicht seht.', q: 'Briefe öffnen wenn Buch', produkt: dp('3968950232') },
       { t: 'Dasselbe kochen, zusammen essen', p: 'Gleiches Rezept, gleicher Einkaufszettel, Videoanruf an. Stoßt gemeinsam an. Danach eine Runde <a href="/fragen-fuer-paare/">Fragen für Paare</a>.' },
       { t: 'Zusammen spielen, getrennt sitzen', p: 'Mit verbundenen Handys spielt ihr in der App gegeneinander, egal wie weit ihr auseinander seid.', app: 'Spiele öffnen' },
+      // 24.12.2026 (Mo 12:34 „ja wenn du das empfiehlst!“): Verweis auf die Themenreise der App (3.81.0), auch bei spiele und werWuerdeEher. Start am 8.2. = Tag 7 am 14.2. (js/themenreise.js: Tag 1 ist der Starttag). S-SF-PREMIUM-20261224
+      { t: 'Sieben Tage „Nah trotz Ferne“', p: 'Eine Themenreise in der App: jeden Tag ein Impuls aus der Forschung, eine Frage an euch beide und eine kleine Übung. Startet am <b>Montag, 8. Februar</b>, dann fällt Tag 7 auf den Valentinstag. Kostenlos.', href: 'https://app.schmetterlingsfutter.de/?zeig=fernbeziehung', label: 'Themenreise öffnen' },
     ], spr: [
       'Zwischen uns liegen Kilometer. Zwischen unseren Gedanken keiner.', 'Heute stoße ich mit dem Bildschirm an. Bald wieder mit dir.',
     ] },
@@ -374,6 +376,8 @@ const spiele = {
       '<b>Frage des Tages.</b> Jeden Abend eine Frage per Nachricht – aus unseren <a href="/fragen-fuer-paare/">Fragen für Paare</a>.',
       '<b>Gleichzeitig denselben Film schauen</b> und danach drei Fragen dazu stellen. Wer besser aufgepasst hat, gewinnt.',
       '<b>Satz für Satz per Nachricht.</b> Eine Geschichte, die über Tage wächst.',
+      // 24.12.2026: Verweis auf die Themenreise der App, siehe valentin
+      '<b>Sieben Tage „Nah trotz Ferne“.</b> Die <a href="https://app.schmetterlingsfutter.de/?zeig=fernbeziehung" target="_blank" rel="noopener">Themenreise in der App</a> bringt jeden Tag einen Impuls aus der Forschung, eine Frage an euch beide und eine kleine Übung.',
     ], fact: 'Der Distelfalter fliegt jedes Jahr aus Afrika bis nach Europa und zurück – rund 12.000 Kilometer, verteilt auf mehrere Generationen. Kein Falter schafft die Strecke allein, nur gemeinsam.' },
   ],
   app: { h: 'Spiele zu zweit – kostenlos', p: 'In <b>Schmetterlingsfutter</b> spielt ihr an einem Handy oder auf zwei, schickt euch kleine Botschaften und vergesst keinen Jahrestag mehr. Ohne Abo, ohne Anmeldung.', btn: 'App kostenlos öffnen' },
@@ -458,6 +462,8 @@ const werWuerdeEher = {
       { t: 'Mehr Spiele für zwei', p: 'Ohne Material, mit Stift und Zettel oder auf dem Handy.', href: '/spiele-fuer-paare/', label: 'Spiele für Paare' },
       { t: 'Fragekarten für den Tisch', price: U25, p: 'Für Abende, an denen das Handy ganz wegbleiben soll.', q: 'Fragekarten für Paare', produkt: dp('B0CYTH3Y2S') },
       { t: 'Kartenspiel für Paare', price: U25, p: 'Mit Aufgaben und Fragen, die nur zu zweit Sinn ergeben.', q: 'Kartenspiel für Paare', produkt: dp('B0HG4BK6RZ') },
+      // 24.12.2026: Verweis auf die Themenreise der App, siehe valentin
+      { t: 'Für die Fernbeziehung: „Nah trotz Ferne“', p: 'Eine Themenreise in der App: sieben Tage lang jeden Tag ein Impuls aus der Forschung, eine Frage an euch beide und eine kleine Übung. Kostenlos.', href: 'https://app.schmetterlingsfutter.de/?zeig=fernbeziehung', label: 'Themenreise öffnen' },
     ] },
   ],
   app: { h: 'Wie einig seid ihr euch wirklich?', p: 'Beim Zeigen schielt man gern. In der App <b>Schmetterlingsfutter</b> tippt ihr heimlich und seht erst danach, was der andere denkt. Kostenlos, ohne Abo, ohne Konto.', btn: 'App kostenlos öffnen' },
